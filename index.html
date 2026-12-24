@@ -10,37 +10,39 @@
 <title>ECF Intelligence Platform | Financial Literacy &amp; Markets</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --navy:#0a1e3c;
-    --navy-2:#0e2a52;
-    --navy-3:#12325f;
-    --gold:#c19a3f;
+    --navy:#0D1B2A;
+    --navy-2:#13263B;
+    --navy-3:#1B3A5C;
+    --gold:#C29A3B;
     --gold-soft:#e8d9b0;
-    --gold-bright:#d9b45c;
-    --paper:#f7f5f0;
+    --gold-bright:#D9B24A;
+    --paper:#F6F1E7;
     --surface:#ffffff;
-    --surface-2:#eef1f6;
-    --ink:#14213a;
-    --ink-2:#46536b;
-    --line:#d8dde6;
-    --line-strong:#b9c2d2;
+    --surface-2:#EFE7D6;
+    --ink:#0D1B2A;
+    --ink-2:#51616F;
+    --line:#E7DECB;
+    --line-strong:#D8CDB2;
     --on-navy:#f2f4f8;
     --on-navy-2:#b9c6dc;
     --shadow:0 18px 44px rgba(10,30,60,.12);
     --radius:14px;
+    --blue:#1677FF;
+    --gold-deep:#8A6D22;
     --bottom-padding:0px;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --paper:#081426;
-      --surface:#0d2142;
-      --surface-2:#0a1c38;
-      --ink:#edf1f7;
-      --ink-2:#aebbd2;
-      --line:#223a5f;
-      --line-strong:#33507f;
+      --paper:#0D1B2A;
+      --surface:#13263B;
+      --surface-2:#0A1521;
+      --ink:#F6F1E7;
+      --ink-2:#9FB3C8;
+      --line:#24405F;
+      --line-strong:#3A5572;
       --shadow:0 18px 44px rgba(0,0,0,.45);
     }
   }
@@ -52,7 +54,7 @@
   }
   body{
     margin:0;
-    font-family:"Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     background:var(--paper);
     color:var(--ink);
     line-height:1.6;
@@ -60,7 +62,7 @@
     padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,h3{font-family:"Source Serif 4", Georgia, "Times New Roman", serif; line-height:1.14; margin:0; font-weight:600; letter-spacing:-.01em}
+  h1,h2,h3{font-family:"Montserrat", "Inter", sans-serif; line-height:1.14; margin:0; font-weight:600; letter-spacing:-.01em}
   p{margin:0}
   a{color:inherit}
   img{max-width:100%; display:block}
@@ -206,7 +208,7 @@
   }
   @media (prefers-color-scheme: dark){ .law-card{background:var(--surface-2)} }
   .law-card .law-label{font-size:12px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:12px}
-  .law-card blockquote{margin:0; font-family:"Source Serif 4", Georgia, serif; font-size:20px; line-height:1.45; color:var(--ink)}
+  .law-card blockquote{margin:0; font-family:"Montserrat", "Inter", sans-serif; font-size:20px; line-height:1.45; color:var(--ink)}
   .law-card p{margin-top:14px; font-size:15px; color:var(--ink-2)}
 
   /* Lane doors (front hall) */
@@ -252,7 +254,7 @@
     display:flex; gap:12px; align-items:flex-start;
   }
   .safety-item svg{width:22px; height:22px; flex:none; stroke:var(--gold); margin-top:2px}
-  .safety-item h3{font-size:16px; font-family:"Libre Franklin", sans-serif; font-weight:800; margin-bottom:3px}
+  .safety-item h3{font-size:16px; font-family:"Inter", sans-serif; font-weight:800; margin-bottom:3px}
   .safety-item p{font-size:13.5px; color:var(--ink-2)}
 
   /* Feature grid */
@@ -260,7 +262,7 @@
   @media (max-width:980px){ .features{grid-template-columns:repeat(2, 1fr)} }
   @media (max-width:560px){ .features{grid-template-columns:1fr} }
   .feature{border:1px solid var(--line); border-radius:var(--radius); padding:20px; background:var(--surface)}
-  .feature h3{font-size:16.5px; font-family:"Libre Franklin",sans-serif; font-weight:800; margin-bottom:6px}
+  .feature h3{font-size:16.5px; font-family:"Inter",sans-serif; font-weight:800; margin-bottom:6px}
   .feature p{font-size:14px; color:var(--ink-2)}
   .section.alt .feature{background:var(--paper)}
   /* Feature state labels (Market Labs feature set) */
@@ -289,7 +291,7 @@
   }
   .edition:nth-child(2){background:var(--navy-2)}
   .edition:nth-child(3){background:var(--navy-3)}
-  .edition .grade{font-family:"Source Serif 4", Georgia, serif; font-size:26px; color:#fff; margin-bottom:6px}
+  .edition .grade{font-family:"Montserrat", "Inter", sans-serif; font-size:26px; color:#fff; margin-bottom:6px}
   .edition .who{font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-bright); margin-bottom:12px}
   .edition p{font-size:14.5px; color:var(--on-navy-2)}
 
@@ -302,7 +304,7 @@
   }
   .tier.featured{border:2px solid var(--gold); box-shadow:var(--shadow); position:relative}
   .tier .tier-name{font-size:12.5px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--gold)}
-  .tier .price{font-family:"Source Serif 4", Georgia, serif; font-size:44px; font-weight:700; margin:10px 0 4px; color:var(--ink)}
+  .tier .price{font-family:"Montserrat", "Inter", sans-serif; font-size:44px; font-weight:700; margin:10px 0 4px; color:var(--ink)}
   .tier .price-note{font-size:13.5px; color:var(--ink-2); margin-bottom:18px}
   .tier ul{list-style:none; margin:0 0 24px; padding:0; display:grid; gap:10px}
   .tier li{display:flex; gap:10px; font-size:15px; color:var(--ink-2); align-items:flex-start}
@@ -366,7 +368,7 @@
   .cred-list svg{width:20px; height:20px; flex:none; stroke:var(--gold); margin-top:3px}
   .cred-list strong{color:var(--ink)}
   .mission{
-    margin-top:26px; font-family:"Source Serif 4", Georgia, serif; font-size:21px; line-height:1.5;
+    margin-top:26px; font-family:"Montserrat", "Inter", sans-serif; font-size:21px; line-height:1.5;
     border-left:4px solid var(--gold); padding:6px 0 6px 22px; color:var(--ink);
   }
 
@@ -417,7 +419,7 @@
   @media (max-width:880px){ .learn-stats{grid-template-columns:repeat(2,1fr)} }
   @media (max-width:480px){ .learn-stats{grid-template-columns:1fr} }
   .stat-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px}
-  .stat-card .num{font-family:"Source Serif 4", Georgia, serif; font-size:36px; font-weight:700; color:var(--ink); line-height:1}
+  .stat-card .num{font-family:"Montserrat", "Inter", sans-serif; font-size:36px; font-weight:700; color:var(--ink); line-height:1}
   .stat-card .lbl{margin-top:8px; font-size:14px; color:var(--ink-2)}
   .tracks{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:20px}
   @media (max-width:880px){ .tracks{grid-template-columns:1fr} }
@@ -431,7 +433,7 @@
   .includes{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:20px}
   @media (max-width:880px){ .includes{grid-template-columns:1fr} }
   .include-item{border:1px solid var(--line); border-radius:var(--radius); padding:20px; background:var(--paper)}
-  .include-item h3{font-size:16.5px; font-family:"Libre Franklin",sans-serif; font-weight:800; margin-bottom:6px}
+  .include-item h3{font-size:16.5px; font-family:"Inter",sans-serif; font-weight:800; margin-bottom:6px}
   .include-item p{font-size:14.5px; color:var(--ink-2)}
   .pillars{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:20px}
   @media (max-width:880px){ .pillars{grid-template-columns:repeat(2,1fr)} }
@@ -469,6 +471,16 @@
   .book-fact .bf-label{font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:6px}
   .book-fact .bf-value{font-size:16px; color:var(--ink-2)}
   .reveal{opacity:1}
+
+  /* DEV/FUND Dec 24: logo-coordinated doors + blue interactive */
+  a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  nav.main a.active{box-shadow:inset 0 -2px 0 var(--blue)}
+  .btn-ghost:hover{border-color:var(--blue)}
+  .door-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .door-strip a{text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+  .door-strip a:hover{border-color:var(--blue);color:var(--blue)}
+  .door-strip a.gold{border-color:var(--gold);color:var(--gold-deep)}
+  @media (prefers-color-scheme: dark){.door-strip a.gold{color:var(--gold-bright)}}
 </style>
 </head>
 <body>
@@ -484,8 +496,8 @@
     </button>
     <nav class="main" id="mainNav" aria-label="Main navigation">
       <a href="#founder" data-nav="founder">About</a>
-      <a href="#school" data-nav="school">ECF Learn</a>
-      <a href="#market-labs" data-nav="market-labs">ECF Market Labs</a>
+      <a href="#schools" data-nav="school">Schools</a>
+      <a href="#marketlabs" data-nav="market-labs">ECF Market Labs</a>
       <a href="#investor" data-nav="investor">ECF Investor</a>
       <a href="#trade" data-nav="trade">ECF Trade</a>
       <a href="#products" data-nav="products">Products</a>
@@ -515,7 +527,14 @@
           <a class="btn btn-gold" href="#school">Explore ECF Learn</a>
           <a class="btn btn-navy" href="#trade">See the Daily Read</a>
         </div>
-        <div class="trade-rail" aria-label="ECF Trade summary">
+        <nav class="door-strip" aria-label="ECF doors">
+        <a class="gold" href="#schools">Schools &amp; Sponsors</a>
+        <a href="#learn">ECF Learn</a>
+        <a href="#marketlabs">Market Labs</a>
+        <a href="#investor">ECF Investor</a>
+        <a href="#trade">ECF Trade</a>
+      </nav>
+      <div class="trade-rail" aria-label="ECF Trade summary">
           <span class="tr-name">ECF Trade — the daily read</span>
           <span class="tr-prices">Investor <strong>$39</strong> · Trader <strong>$99</strong> · Pro <strong>$249</strong></span>
           <a class="tr-link" href="#trade">How Trade works →</a>
@@ -529,7 +548,7 @@
         </div>
       </div>
       <div>
-        <div class="board" role="img" aria-label="Illustration of how the ECF Intelligence Platform daily board is structured: a market snapshot, six market sectors, industry leaders, and a structured daily board.">
+        <div class="board" role="img" aria-label="Illustration of how the ECF Intelligence Platform daily board is structured: a market snapshot, six market sectors, sector leaders, and a structured daily board.">
           <div class="board-head">
             <h3>The Daily Board</h3>
             <span>How the read is built</span>
@@ -550,7 +569,7 @@
             </div>
           </div>
           <div class="board-step">
-            <div class="step-label">3 · Industry Leaders</div>
+            <div class="step-label">3 · Sector Leaders</div>
             <p>Within each sector, attention goes to the industries and companies leading it.</p>
           </div>
           <div class="board-step">
@@ -597,25 +616,25 @@
         <a class="door" href="#trade">
           <span class="door-kicker">For Traders &amp; Advisors</span>
           <h3>ECF Trade</h3>
-          <p>One published board. The same read for every subscriber — including the daily pick, published identically to all under the publisher's exclusion. Trader $99 · Pro $249.</p>
+          <p>One published board. The same read for every subscriber — including the daily pick, published identically to all under the publisher's exclusion. Trader $99/mo · Pro $249/mo.</p>
           <span class="door-go">See the daily read →</span>
         </a>
         <a class="door" href="#book">
           <span class="door-kicker">Market Education in Print</span>
           <h3>The Book</h3>
-          <p>The market, explained in print. "Little by Little" is complete — publishing is in progress on KDP. The one room in the house you can hand to somebody.</p>
+          <p>The market, explained in print. "Little by Little" is published — $12.99 paperback. The one room in the house you can hand to somebody.</p>
           <span class="door-go">About the book →</span>
         </a>
         <a class="door" href="#products">
           <span class="door-kicker">The Full Lineup</span>
           <h3>Products</h3>
-          <p>Every system, with its full feature set: ECF Learn, ECF Market Labs, Investor, Trader, and The Book — plus the one backbone that connects them.</p>
+          <p>Every system, with its full feature set: ECF Learn, ECF Market Labs, ECF Investor, ECF Trade, and The Book — plus the one backbone that connects them.</p>
           <span class="door-go">See all products →</span>
         </a>
         <a class="door" href="#pricing">
           <span class="door-kicker">Prices, In the Open</span>
           <h3>Pricing</h3>
-          <p>Trade tiers at $39 / $99 / $249. Market Labs seats at $10–20 per seat — $0 to the school when a bank sponsors them. Sponsorship levels at $500 / $1,500 / $5,000.</p>
+          <p>Trade tiers at $39 / $99 / $249 per month. Market Labs seats at $10–20 per seat — $0 to the school when a bank sponsors them. Sponsorship levels at $500 classroom / $1,500 school / $5,000 district.</p>
           <span class="door-go">See pricing →</span>
         </a>
         <a class="door" href="#founder">
@@ -680,7 +699,7 @@
         <p class="sec-sub">A video-lesson curriculum with a quiz and an instructor answer key for every lesson, built for the classroom you already have — with the Market Labs simulator, the one-classroom pilot, and bank sponsorship all housed under ECF Learn.</p>
       </div>
       <div class="learn-stats" aria-label="ECF Learn build status">
-        <div class="stat-card"><div class="num">15</div><div class="lbl">Video lessons final-approved today — 75 quiz questions in total</div></div>
+        <div class="stat-card"><div class="num">26</div><div class="lbl">Video lessons banked today — 130 quiz questions in total</div></div>
         <div class="stat-card"><div class="num">39</div><div class="lbl">Lessons in the full mapped curriculum, across all three tracks</div></div>
         <div class="stat-card"><div class="num">3</div><div class="lbl">Tracks for all ages: K–8, Grades 9–12, and Adults (18+)</div></div>
         <div class="stat-card"><div class="num">4 of 6</div><div class="lbl">National standard areas covered today — two more in development</div></div>
@@ -699,7 +718,7 @@
       <div class="sec-head">
         <span class="sec-tag">ECF Trade · The Daily Read</span>
         <h2>A daily market read, built the same way Market Labs teaches.</h2>
-        <p class="sec-sub">For investors and traders, ECF Intelligence Platform publishes a daily market read built on a market snapshot — sectors, industry leaders, and a structured daily board. The same structure students learn in Market Labs is the structure the daily read is organized around.</p>
+        <p class="sec-sub">For investors and traders, ECF Intelligence Platform publishes a daily market read built on a market snapshot — sectors, sector leaders, and a structured daily board. The same structure students learn in Market Labs is the structure the daily read is organized around.</p>
       </div>
       <div class="pipeline">
         <div class="pipe-card">
@@ -715,7 +734,7 @@
         <div class="pipe-card">
           <div class="p-num">Step 2</div>
           <h3>Sectors &amp; leaders</h3>
-          <p>The snapshot is broken down by sector, with the industry leaders inside each sector identified.</p>
+          <p>The snapshot is broken down by sector, with the sector leaders inside each sector identified.</p>
         </div>
         <div class="pipe-card">
           <div class="p-num">Step 3</div>
@@ -724,7 +743,7 @@
         </div>
       </div>
       <div class="body-copy" style="margin-top:30px; max-width:760px">
-        <p>The method behind the daily read is documented as it is used, and <strong>tracking of the method is in progress</strong>. The Trade room describes the process — what the read is and how it is built — and nothing more. Investor $39 · Trader $99 · Pro $249.</p>
+        <p>The method behind the daily read is documented as it is used, and <strong>tracking of the method is in progress</strong>. The Trade room describes the process — what the read is and how it is built — and nothing more. Investor $39/mo · Trader $99/mo · Pro $249/mo.</p>
       </div>
       <div class="cta-row">
         <a class="btn btn-gold" href="#trade">Enter the Trade Room</a>
@@ -757,7 +776,7 @@
             <h2 style="font-size:clamp(26px,3vw,34px)">Put your name on a classroom in your own community.</h2>
           </div>
           <div class="body-copy">
-            <p>Banks sponsor Market Labs seats for students in their own communities — <strong>$0 to the school</strong> for sponsored seats — at sponsorship levels of <strong>$500</strong>, <strong>$1,500</strong>, and <strong>$5,000</strong>. Every level funds student seats, and the sponsor receives documented community impact in return: enrollment, completion, and aggregate quiz results, reported back. We never promise or imply CRA credit, regulatory credit, or any examination benefit.</p>
+            <p>Banks sponsor Market Labs seats for students in their own communities — <strong>$0 to the school</strong> for sponsored seats — at sponsorship levels of <strong>$500 classroom</strong>, <strong>$1,500 school</strong>, and <strong>$5,000 district</strong>. Every level funds student seats, and the sponsor receives documented community impact in return: enrollment, completion, and aggregate quiz results, reported back. We never promise or imply CRA credit, regulatory credit, or any examination benefit.</p>
           </div>
           <div class="cta-row">
             <a class="btn btn-navy" href="#sponsorship">How Sponsorship Works</a>
@@ -843,11 +862,11 @@
       </div>
 
       <div class="body-copy" style="max-width:820px; margin-bottom:34px">
-        <p>Delaware law now requires students entering grade 9 in 2026–27 to complete a half-credit personal-finance course to graduate (14 Del. C. § 4152 — HS 1 for House Bill 203, 2025) (as of Dec 2026). ECF Learn is built to teach that material properly. The full curriculum is mapped at 39 lessons across three tracks — K-8, grades 9-12, and adults 18+. Today, 15 video lessons are final-approved (12 for K-8, 3 for grades 9-12), with 75 quiz questions and self-scoring interactive quizzes. Four of the six national standard areas are covered now — Spending &amp; Budgeting, Saving, Credit &amp; Debt, and Investing, with investing going eight topics deep, through ETFs, IRAs, retirement accounts, and options. Earning &amp; Income and Risk Management &amp; Insurance are in development, and the adult track and remaining high-school lessons are in production. We say plainly what is finished and what is coming — because a curriculum you can trust starts with a publisher who tells the truth about it.</p>
+        <p>Delaware law now requires students entering grade 9 in 2026–27 to complete a half-credit personal-finance course to graduate (14 Del. C. § 4152 — HS 1 for House Bill 203, 2025) (as of Dec 2026). ECF Learn is built to teach that material properly. The full curriculum is mapped at 39 lessons across three tracks — K-8, grades 9-12, and adults 18+. Today, 26 video lessons are banked (13 for K–8, 13 for grades 9–12), with 130 quiz questions and self-scoring interactive quizzes. Four of the six national standard areas are covered now — Spending &amp; Budgeting, Saving, Credit &amp; Debt, and Investing, with investing going eight topics deep, through ETFs, IRAs, retirement accounts, and options. Earning &amp; Income and Risk Management &amp; Insurance are in development, and the adult track and remaining high-school lessons are in production. We say plainly what is finished and what is coming — because a curriculum you can trust starts with a publisher who tells the truth about it.</p>
       </div>
 
       <div class="learn-stats" aria-label="ECF Learn build status">
-        <div class="stat-card"><div class="num">15</div><div class="lbl">Video lessons final-approved today — 75 quiz questions in total</div></div>
+        <div class="stat-card"><div class="num">26</div><div class="lbl">Video lessons banked today — 130 quiz questions in total</div></div>
         <div class="stat-card"><div class="num">39</div><div class="lbl">Lessons in the full mapped curriculum, across all three tracks</div></div>
         <div class="stat-card"><div class="num">3</div><div class="lbl">Tracks for all ages: K–8, Grades 9–12, and Adults (18+)</div></div>
         <div class="stat-card"><div class="num">4 of 6</div><div class="lbl">National standard areas covered today — two more in development (see pillars below)</div></div>
@@ -866,14 +885,14 @@
 
       <div class="tracks">
         <div class="track">
-          <span class="t-status status-live">Live today · 12 lessons</span>
+          <span class="t-status status-live">Banked today · 13 lessons</span>
           <h3>K–8</h3>
-          <p>Twelve final-approved lessons: Credit, Budgeting, Investing, Compounding, the Rule of 72, ETFs, IRAs, Retirement Accounts, Stocks, Buying Stocks, Options, and Buying Options. Plain language, real examples, and a quiz for every lesson.</p>
+          <p>Thirteen banked lessons, including: Credit, Budgeting, Investing, Compounding, the Rule of 72, ETFs, IRAs, Retirement Accounts, Stocks, Buying Stocks, Options, and Buying Options. Plain language, real examples, and a quiz for every lesson.</p>
         </div>
         <div class="track">
-          <span class="t-status status-live">Live today · 3 lessons</span>
+          <span class="t-status status-live">Banked today · 13 lessons</span>
           <h3>Grades 9–12</h3>
-          <p>Three final-approved lessons live today — Saving, Credit, and Budgeting. The remaining 9–12 lessons are in production and mapped in the full 39-lesson curriculum.</p>
+          <p>Thirteen banked lessons for grades 9–12, mapped in the full 39-lesson curriculum, each with a quiz packet.</p>
         </div>
         <div class="track">
           <span class="t-status status-building">In production</span>
@@ -884,7 +903,7 @@
 
       <div class="includes">
         <div class="include-item"><h3>Video lesson</h3><p>Short, focused training on one money topic, taught in plain language with on-screen examples.</p></div>
-        <div class="include-item"><h3>Student quiz + instructor key</h3><p>Every approved lesson ships with a printable student quiz and a separate instructor answer key with explanations and scoring.</p></div>
+        <div class="include-item"><h3>Student quiz + instructor key</h3><p>Every banked lesson ships with a printable student quiz and a separate instructor answer key with explanations and scoring.</p></div>
         <div class="include-item"><h3>Self-scoring interactive quizzes</h3><p>Learners can practice interactively, see explanations, and retake — built for classrooms and for independent study.</p></div>
       </div>
 
@@ -904,7 +923,7 @@
       </div>
 
       <div class="legal-note">
-        <strong>Stated honestly, for funding applications:</strong> ECFIP covers 4 of 6 national standard areas today, with Investing as the standout; Earning &amp; Income and Risk Management &amp; Insurance are in development. 15 of 39 mapped lessons are final-approved, with K–8 furthest along; the remaining 9–12 lessons and the adult track are in production.
+        <strong>Stated honestly, for funding applications:</strong> ECFIP covers 4 of 6 national standard areas today, with Investing as the standout; Earning &amp; Income and Risk Management &amp; Insurance are in development. 26 of 39 mapped lessons are banked (13 K–8, 13 grades 9–12); the remaining 9–12 lessons and the adult track are in production.
       </div>
 
       <div class="slot" style="margin-top:22px">
@@ -928,7 +947,7 @@
       </div>
 
       <div class="disclaimer light" style="margin:0 0 30px">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c19a3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C29A3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
         <p><strong>Educational simulation — not investment advice. No real money.</strong></p>
       </div>
 
@@ -1003,7 +1022,7 @@
           <figcaption>The live Market Labs platform running its built-in sample data. Paper money only — not a real classroom's results.</figcaption>
         </figure>
         <div class="disclaimer light" style="margin:0">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c19a3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C29A3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
           <p><strong>Educational simulation — not investment advice. No real money. Market data is delayed.</strong></p>
         </div>
         <figure class="shot">
@@ -1048,7 +1067,7 @@
         <div class="edition">
           <div class="who">Secondary Edition</div>
           <div class="grade">Grades 9–12</div>
-          <p>The full simulation: sector snapshots, industry leaders, news events, and season standings — practice that supports personal-finance coursework and the 9–12 ECF Learn track.</p>
+          <p>The full simulation: sector snapshots, sector leaders, news events, and season standings — practice that supports personal-finance coursework and the 9–12 ECF Learn track.</p>
         </div>
         <div class="edition">
           <div class="who">Adult &amp; Community Edition</div>
@@ -1137,14 +1156,14 @@
       </div>
 
       <div class="body-copy" style="max-width:820px; margin-bottom:30px">
-        <p>ECF Market Labs seats are priced per seat when a school or district buys them directly — <strong>$10–20 per seat</strong>. When a bank sponsors seats, the picture changes: your sponsorship puts students in your own community into the simulation at no cost to the school, and you receive documented community impact in return — enrollment, completion, and aggregate quiz results, reported back to you. Sponsorship levels are simple: <strong>$500</strong>, <strong>$1,500</strong>, and <strong>$5,000</strong>, and every level funds student seats. The number of seats a level covers depends on the size of the class or school being sponsored, and we'll walk through that with you directly, school by school, so the figure you approve is the figure that gets spent — no surprises after the fact. One thing we will not do: we never promise or imply CRA credit, regulatory credit, or any examination benefit. What you get is a documented community investment and an honest report of what it did. For a community bank, that's the part that should matter anyway.</p>
+        <p>ECF Market Labs seats are priced per seat when a school or district buys them directly — <strong>$10–20 per seat</strong>. When a bank sponsors seats, the picture changes: your sponsorship puts students in your own community into the simulation at no cost to the school, and you receive documented community impact in return — enrollment, completion, and aggregate quiz results, reported back to you. Sponsorship levels are simple: <strong>$500 classroom</strong>, <strong>$1,500 school</strong>, and <strong>$5,000 district</strong>, and every level funds student seats. The number of seats a level covers depends on the size of the class or school being sponsored, and we'll walk through that with you directly, school by school, so the figure you approve is the figure that gets spent — no surprises after the fact. One thing we will not do: we never promise or imply CRA credit, regulatory credit, or any examination benefit. What you get is a documented community investment and an honest report of what it did. For a community bank, that's the part that should matter anyway.</p>
       </div>
 
       <div class="tiers">
         <div class="tier">
-          <div class="tier-name">Community Sponsor</div>
+          <div class="tier-name">Classroom Sponsor</div>
           <div class="price">$500</div>
-          <p class="price-note">Sponsorship level — funds student seats in a local school or community program.</p>
+          <p class="price-note">Classroom level — funds student seats in one local classroom.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Funds sponsored seats — each seat is one student through the full program</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sponsor recognition with the sponsored cohort</li>
@@ -1153,9 +1172,9 @@
           <a class="btn btn-ghost" href="#contact" data-inquiry="sponsor">Start a Conversation</a>
         </div>
         <div class="tier featured">
-          <div class="tier-name">Classroom Sponsor</div>
+          <div class="tier-name">School Sponsor</div>
           <div class="price">$1,500</div>
-          <p class="price-note">Sponsorship level — funds a larger block of student seats. Not a flat price for a whole season.</p>
+          <p class="price-note">School level — funds student seats across a school.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Funds sponsored seats for students in a named local school</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Each seat includes ECF Learn lessons, quizzes, and the Market Labs season</li>
@@ -1164,9 +1183,9 @@
           <a class="btn btn-navy" href="#contact" data-inquiry="sponsor">Start a Conversation</a>
         </div>
         <div class="tier">
-          <div class="tier-name">District &amp; Multi-School Sponsor</div>
+          <div class="tier-name">District Sponsor</div>
           <div class="price">$5,000</div>
-          <p class="price-note">Sponsorship level — funds seats across multiple schools or communities.</p>
+          <p class="price-note">District level — funds seats across multiple schools or communities.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Funds sponsored seats across named schools or communities</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sponsor recognition across the sponsored cohorts</li>
@@ -1202,10 +1221,10 @@
   <section class="hero">
     <div class="wrap">
       <span class="sec-tag">ECF Trade · The Daily Read</span>
-      <h1 style="font-size:clamp(36px,4.8vw,54px); font-weight:700; max-width:22em">The Daily Market Read: Snapshot, Sectors, and Industry Leaders</h1>
+      <h1 style="font-size:clamp(36px,4.8vw,54px); font-weight:700; max-width:22em">The Daily Market Read: Snapshot, Sectors, and Sector Leaders</h1>
       <p class="lede" style="margin-top:20px; font-size:18.5px; color:var(--ink-2); max-width:38em">One published board. The same read for every subscriber. ECF Trade is a daily, end-of-day market read and watchlist — built on the same data backbone as our school products, by the same stated method, in the same order, every trading day.</p>
       <div class="disclaimer light" style="max-width:640px; margin-top:26px">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c19a3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C29A3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
         <p><strong>Educational content only — not investment advice.</strong></p>
       </div>
     </div>
@@ -1216,8 +1235,8 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-tag">How the Read Is Built</span>
-        <h2>Market Snapshot → Sectors → Industry Leaders → Daily Board</h2>
-        <p class="sec-sub">This process is the entire product description. For independent traders and long-term investors alike, ECF Intelligence Platform publishes a daily market read built on a market snapshot — sectors, industry leaders, and a structured daily board. The same structure students learn in Market Labs is the structure the daily read is organized around.</p>
+        <h2>Market Snapshot → Sectors → Sector Leaders → Daily Board</h2>
+        <p class="sec-sub">This process is the entire product description. For independent traders and long-term investors alike, ECF Intelligence Platform publishes a daily market read built on a market snapshot — sectors, sector leaders, and a structured daily board. The same structure students learn in Market Labs is the structure the daily read is organized around.</p>
       </div>
 
       <div class="pipeline">
@@ -1234,7 +1253,7 @@
         <div class="pipe-card">
           <div class="p-num">Step 2</div>
           <h3>Sectors &amp; leaders</h3>
-          <p>The snapshot is broken down by sector, with the industry leaders inside each sector identified.</p>
+          <p>The snapshot is broken down by sector, with the sector leaders inside each sector identified.</p>
         </div>
         <div class="pipe-card">
           <div class="p-num">Step 3</div>
@@ -1244,7 +1263,7 @@
       </div>
 
       <div class="features" style="margin-top:34px">
-        <div class="feature" style="background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.14)"><h3 style="color:#fff">The daily read</h3><p style="color:var(--on-navy-2)">A clear daily read of the market: the snapshot, the sectors, the industry leaders — in that order, every trading day.</p></div>
+        <div class="feature" style="background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.14)"><h3 style="color:#fff">The daily read</h3><p style="color:var(--on-navy-2)">A clear daily read of the market: the snapshot, the sectors, the sector leaders — in that order, every trading day.</p></div>
         <div class="feature" style="background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.14)"><h3 style="color:#fff">The watchlist</h3><p style="color:var(--on-navy-2)">A standing watchlist maintained from the same process, so readers can follow what the method is watching.</p></div>
         <div class="feature" style="background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.14)"><h3 style="color:#fff">End-of-day data</h3><p style="color:var(--on-navy-2)">Built on a professional end-of-day data feed (EODHD), refreshed every trading day.</p></div>
       </div>
@@ -1262,14 +1281,14 @@
       <div class="sec-head">
         <span class="sec-tag">ECF Trade · The Daily Pick · Trader / Pro</span>
         <h2>The daily pick, published the same way to every subscriber.</h2>
-        <p class="sec-sub">Trader $99. Pro $249. One publication, the same picks, for everyone who subscribes — on end-of-day data, refreshed every trading day.</p>
+        <p class="sec-sub">Trader $99/mo. Pro $249/mo. One publication, the same picks, for everyone who subscribes — on end-of-day data, refreshed every trading day.</p>
       </div>
       <div class="body-copy" style="max-width:820px">
-        <p>ECF Trade's core offer is <strong>the daily pick</strong>, published under the publisher's exclusion. Here is exactly how it works, in plain words. We follow one process — market snapshot, then sectors, then industry leaders — and we publish the resulting daily board and picks as a publication. Every subscriber at a tier receives the same publication, the daily pick included. Nothing is tailored to any one reader's situation, portfolio, or goals, and nothing here is personal advice. That is the publisher's model, and it's deliberate: you get the same read we publish to everyone, and you decide what — if anything — it means for your own trading. The Trader tier ($99) and Pro tier ($249) are built for readers who work the market actively and want the board every trading day, built on end-of-day data refreshed each trading day. Tracking of the method is in progress. We make no performance claims, and you should be skeptical of anyone in this business who does.</p>
+        <p>ECF Trade's core offer is <strong>the daily pick</strong>, published under the publisher's exclusion. Here is exactly how it works, in plain words. We follow one process — market snapshot, then sectors, then sector leaders — and we publish the resulting daily board and picks as a publication. Every subscriber at a tier receives the same publication, the daily pick included. Nothing is tailored to any one reader's situation, portfolio, or goals, and nothing here is personal advice. That is the publisher's model, and it's deliberate: you get the same read we publish to everyone, and you decide what — if anything — it means for your own trading. The Trader tier ($99) and Pro tier ($249) are built for readers who work the market actively and want the board every trading day, built on end-of-day data refreshed each trading day. Tracking of the method is in progress. We make no performance claims, and you should be skeptical of anyone in this business who does.</p>
         <p>Advisors read the same publication as every other subscriber. There is no advisor tier and no advisor-specific product — advisors are readers of the daily read, on the same terms as everyone else. Long-term investors have their own room: <a href="#investor">ECF Investor</a>.</p>
       </div>
       <div class="disclaimer light" style="max-width:640px">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c19a3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C29A3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
         <p><strong>Educational content only — not investment advice.</strong></p>
       </div>
       <div class="cta-row">
@@ -1327,7 +1346,7 @@
           </div>
           <div class="body-copy">
             <p>The Book is the print room of the house: the same plain, step-by-step market education taught across ECF Learn and ECF Trade, written down in a book you can read at your own pace and keep on the shelf. It is for the reader who wants the ideas without a screen, a subscription, or a classroom. One house, four rooms — this is the one you can hand to somebody.</p>
-            <p>The writing is finished. The book is complete and publishing is in progress on KDP — title, format, publisher, and contact are in the facts beside this page.</p>
+            <p>The writing is finished. The book is complete and published on Amazon KDP at $12.99 — title, format, publisher, and contact are in the facts beside this page.</p>
           </div>
           <div class="sec-head" style="margin:40px 0 16px">
             <h3 style="font-size:24px">Who it is for</h3>
@@ -1339,7 +1358,7 @@
             <h3 style="font-size:24px">How it connects</h3>
           </div>
           <div class="body-copy">
-            <p>The Book teaches the same ideas the rest of the house runs on: the market structure behind <a href="#school">ECF Learn's</a> lessons and <a href="#market-labs">Market Labs'</a> simulation, and the snapshot → sectors → industry leaders method behind <a href="#trade">ECF Trade's</a> daily read. Read it on its own, or use it alongside any of them.</p>
+            <p>The Book teaches the same ideas the rest of the house runs on: the market structure behind <a href="#school">ECF Learn's</a> lessons and <a href="#market-labs">Market Labs'</a> simulation, and the snapshot → sectors → sector leaders method behind <a href="#trade">ECF Trade's</a> daily read. Read it on its own, or use it alongside any of them.</p>
           </div>
         </div>
         <div>
@@ -1374,9 +1393,9 @@
     <div class="wrap">
       <span class="sec-tag">ECF Investor · For Long-Term Investors</span>
       <h1 style="font-size:clamp(36px,4.8vw,54px); font-weight:700; max-width:22em">A clear daily read of the market, built for people who think in years.</h1>
-      <p class="lede" style="margin-top:20px; font-size:18.5px; color:var(--ink-2); max-width:38em">The market snapshot, the sectors, the industry leaders — in that order, every trading day. <strong style="color:var(--ink)">A daily read for investors who think in years, not minutes.</strong></p>
+      <p class="lede" style="margin-top:20px; font-size:18.5px; color:var(--ink-2); max-width:38em">The market snapshot, the sectors, the sector leaders — in that order, every trading day. <strong style="color:var(--ink)">A daily read for investors who think in years, not minutes.</strong></p>
       <div class="disclaimer light" style="max-width:640px; margin-top:26px">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c19a3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C29A3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
         <p><strong>Educational content only — not investment advice.</strong></p>
       </div>
     </div>
@@ -1389,12 +1408,12 @@
         <h2>The daily read and the watchlist — without day-trading clutter.</h2>
       </div>
       <div class="body-copy" style="max-width:820px">
-        <p>Long-term investors don't need more noise. They need to know, each day, what the market actually did and where strength is building. ECF Trade starts with a market snapshot, moves to the sectors, then to the industry leaders inside them — the same process, in the same order, every trading day. It runs on a professional end-of-day data feed (EODHD), refreshed every trading day, on the same data backbone as our school products. The Investor tier, at $39, is built for the long-term reader: the daily read and the watchlist, without day-trading clutter. A plain note on where we stand: tracking of the method is in progress, and we will publish what the record shows when there is a record worth publishing. Until then, what you're buying is a disciplined daily process — not a promise.</p>
+        <p>Long-term investors don't need more noise. They need to know, each day, what the market actually did and where strength is building. ECF Trade starts with a market snapshot, moves to the sectors, then to the sector leaders inside them — the same process, in the same order, every trading day. It runs on a professional end-of-day data feed (EODHD), refreshed every trading day, on the same data backbone as our school products. The Investor tier, at $39, is built for the long-term reader: the daily read and the watchlist, without day-trading clutter. A plain note on where we stand: tracking of the method is in progress, and we will publish what the record shows when there is a record worth publishing. Until then, what you're buying is a disciplined daily process — not a promise.</p>
       </div>
 
       <div class="features">
-        <div class="feature"><h3>The daily read</h3><p>The market snapshot, the sectors, and the industry leaders — in that order, every trading day, in one consistent read.</p></div>
-        <div class="feature"><h3>The watchlist</h3><p>A standing watchlist maintained from the same Snapshot → Sectors → Industry Leaders method.</p></div>
+        <div class="feature"><h3>The daily read</h3><p>The market snapshot, the sectors, and the sector leaders — in that order, every trading day, in one consistent read.</p></div>
+        <div class="feature"><h3>The watchlist</h3><p>A standing watchlist maintained from the same Snapshot → Sectors → Sector Leaders method.</p></div>
         <div class="feature"><h3>End-of-day data</h3><p>Built on a professional end-of-day data feed (EODHD), refreshed every trading day — the same backbone as the school rooms.</p></div>
       </div>
 
@@ -1410,7 +1429,7 @@
           <div class="price">$39</div>
           <p class="price-note">The daily read and the watchlist, built for people who think in years.</p>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>The daily read: snapshot, sectors, industry leaders</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>The daily read: snapshot, sectors, sector leaders</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>The watchlist, maintained from the same method</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>End-of-day data, refreshed every trading day</li>
           </ul>
@@ -1444,12 +1463,12 @@
       <div class="sec-head">
         <span class="sec-tag">ECF Learn</span>
         <h2>Financial literacy, taught as a curriculum — not an assembly.</h2>
-        <p class="sec-sub">The school package: video lessons, a printable student quiz and instructor answer key for every lesson, and self-scoring interactive quizzes — 39 lessons mapped across three tracks against the six national standard areas. Status, stated honestly: 15 lessons final-approved today, 4 of 6 areas covered, 2 in development, the adult track in production.</p>
+        <p class="sec-sub">The school package: video lessons, a printable student quiz and instructor answer key for every lesson, and self-scoring interactive quizzes — 39 lessons mapped across three tracks against the six national standard areas. Status, stated honestly: 26 lessons banked today, 4 of 6 areas covered, 2 in development, the adult track in production.</p>
       </div>
       <div class="features" style="margin-top:0">
         <div class="feature"><h3>Video lessons</h3><p>Short, focused video training on one money topic at a time, in plain language with on-screen examples.</p></div>
         <div class="feature"><h3>Quiz + instructor answer key</h3><p>A printable student quiz and a separate instructor answer key with explanations and scoring, for every lesson.</p></div>
-        <div class="feature"><h3>Interactive self-scoring quizzes</h3><p>Learners practice interactively, see explanations, and retake until the ideas stick — 75 quiz questions in the approved lessons today.</p></div>
+        <div class="feature"><h3>Interactive self-scoring quizzes</h3><p>Learners practice interactively, see explanations, and retake until the ideas stick — 130 quiz questions across the banked lessons today.</p></div>
         <div class="feature"><h3>Three tracks</h3><p>K-8 · Grades 9-12 · Adults (18+) — one mandate, financial literacy for every age, each track at its own level.</p></div>
         <div class="feature"><h3>Six-pillar map</h3><p>Built against the six national standard areas; Investing goes eight topics deep — ETFs, IRAs, retirement accounts, options.</p></div>
         <div class="feature"><h3>Market Labs added</h3><p>The school package adds ECF Market Labs as its simulation component — the practice floor inside the same package.</p></div>
@@ -1485,10 +1504,10 @@
       <div class="sec-head">
         <span class="sec-tag">ECF Investor &amp; ECF Trade</span>
         <h2>One published board. The same read for every subscriber.</h2>
-        <p class="sec-sub">The daily read runs on the same backbone as the school rooms: Snapshot → Sectors → Industry Leaders → Daily Board, on end-of-day data refreshed every trading day. Investor ($39) is the long-term reader's room; ECF Trade (Trader $99 · Pro $249) carries the daily pick, published identically to every subscriber under the publisher's exclusion. Tracking of the method is in progress. Educational content only — not investment advice.</p>
+        <p class="sec-sub">The daily read runs on the same backbone as the school rooms: Snapshot → Sectors → Sector Leaders → Daily Board, on end-of-day data refreshed every trading day. Investor ($39) is the long-term reader's room; ECF Trade (Trader $99/mo · Pro $249/mo) carries the daily pick, published identically to every subscriber under the publisher's exclusion. Tracking of the method is in progress. Educational content only — not investment advice.</p>
       </div>
       <div class="features" style="margin-top:0">
-        <div class="feature"><h3>The daily read</h3><p>Snapshot, sectors, and industry leaders in that order, every trading day.</p></div>
+        <div class="feature"><h3>The daily read</h3><p>Snapshot, sectors, and sector leaders in that order, every trading day.</p></div>
         <div class="feature"><h3>The watchlist</h3><p>A standing watchlist maintained from the same method.</p></div>
         <div class="feature"><h3>The daily pick (ECF Trade)</h3><p>Published as a publication under the publisher's exclusion — impersonal, identical for every subscriber, never personal advice.</p></div>
       </div>
@@ -1515,7 +1534,7 @@
       <div class="sec-head">
         <span class="sec-tag">The Connected Ecosystem</span>
         <h2>One backbone feeding all four systems.</h2>
-        <p class="sec-sub">The same daily market data layer powers the school curriculum's simulator and the subscriber's daily read. A student in Market Labs studies the same market structure — snapshot, sectors, industry leaders — that ECF Trade publishes every trading day. That connection is the product: Four connected parts, built on one shared data backbone: Learn, Market Labs, Investor, and Trade — teaching the market as it actually works at every level.</p>
+        <p class="sec-sub">The same daily market data layer powers the school curriculum's simulator and the subscriber's daily read. A student in Market Labs studies the same market structure — snapshot, sectors, sector leaders — that ECF Trade publishes every trading day. That connection is the product: Four connected parts, built on one shared data backbone: Learn, Market Labs, Investor, and Trade — teaching the market as it actually works at every level.</p>
       </div>
       <div class="cta-row" style="margin-top:0">
         <a class="btn btn-gold" href="#pricing">See Pricing</a>
@@ -1552,7 +1571,7 @@
           <div class="price">$39</div>
           <p class="price-note">For the long-term reader: the daily read and the watchlist, without day-trading clutter.</p>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>The daily read: snapshot, sectors, industry leaders</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>The daily read: snapshot, sectors, sector leaders</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>The watchlist, from the same method</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>End-of-day data, refreshed every trading day</li>
           </ul>
@@ -1584,7 +1603,7 @@
       </div>
       <p class="waitlist-note">Subscriptions open after ECF Intelligence Platform LLC is formed on Jan 1, 2027 and banking and published terms are in place (target Jan 4, 2027). Join the waitlist and we will contact you when your tier opens.</p>
       <div class="disclaimer light" style="margin-top:26px">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c19a3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C29A3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
         <p><strong>Educational content only — not investment advice.</strong> Tracking of the ECF Trade method is in progress; no performance results are claimed or implied.</p>
       </div>
     </div>
@@ -1624,7 +1643,7 @@
         <div class="tier">
           <div class="tier-name">The Book</div>
           <div class="price" style="font-size:30px; padding-top:12px">At publication</div>
-          <p class="price-note">Publishing in progress on KDP. No price is posted here — see The Book page.</p>
+          <p class="price-note">Publishing in progress on KDP. Paperback $12.99 — see The Book page.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Market education in print, sold direct</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No subscription, no classroom required</li>
@@ -1640,13 +1659,13 @@
       <div class="sec-head">
         <span class="sec-tag">Sponsorship Levels · For Banks &amp; Partners</span>
         <h2>Sponsor seats. Students learn. You get the report.</h2>
-        <p class="sec-sub">Sponsorship levels are simple — <strong>$500</strong>, <strong>$1,500</strong>, and <strong>$5,000</strong> — and every level funds student seats in your own community. The number of seats a level covers depends on the size of the class or school being sponsored; we walk through it with you directly, school by school.</p>
+        <p class="sec-sub">Sponsorship levels are simple — <strong>$500 classroom</strong>, <strong>$1,500 school</strong>, and <strong>$5,000 district</strong> — and every level funds student seats in your own community. The number of seats a level covers depends on the size of the class or school being sponsored; we walk through it with you directly, school by school.</p>
       </div>
       <div class="tiers">
         <div class="tier">
-          <div class="tier-name">Community Sponsor</div>
+          <div class="tier-name">Classroom Sponsor</div>
           <div class="price">$500</div>
-          <p class="price-note">Sponsorship level — funds student seats in a local school or community program.</p>
+          <p class="price-note">Classroom level — funds student seats in one local classroom.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Funds sponsored seats — each seat is one student through the full program</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sponsor recognition with the sponsored cohort</li>
@@ -1655,9 +1674,9 @@
           <a class="btn btn-ghost" href="#contact" data-inquiry="sponsor">Start a Conversation</a>
         </div>
         <div class="tier featured">
-          <div class="tier-name">Classroom Sponsor</div>
+          <div class="tier-name">School Sponsor</div>
           <div class="price">$1,500</div>
-          <p class="price-note">Sponsorship level — funds a larger block of student seats. Not a flat price for a whole season.</p>
+          <p class="price-note">School level — funds student seats across a school.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Funds sponsored seats for students in a named local school</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Each seat includes ECF Learn lessons, quizzes, and the Market Labs season</li>
@@ -1666,9 +1685,9 @@
           <a class="btn btn-navy" href="#contact" data-inquiry="sponsor">Start a Conversation</a>
         </div>
         <div class="tier">
-          <div class="tier-name">District &amp; Multi-School Sponsor</div>
+          <div class="tier-name">District Sponsor</div>
           <div class="price">$5,000</div>
-          <p class="price-note">Sponsorship level — funds seats across multiple schools or communities.</p>
+          <p class="price-note">District level — funds seats across multiple schools or communities.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Funds sponsored seats across named schools or communities</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sponsor recognition across the sponsored cohorts</li>
@@ -1777,8 +1796,8 @@
       </div>
       <nav class="foot-links" aria-label="Footer navigation">
         <a href="#founder">About</a>
-        <a href="#school">ECF Learn</a>
-        <a href="#market-labs">ECF Market Labs</a>
+        <a href="#schools">Schools</a>
+        <a href="#marketlabs">ECF Market Labs</a>
         <a href="#investor">ECF Investor</a>
         <a href="#trade">ECF Trade</a>
         <a href="#products">Products</a>
@@ -1811,12 +1830,14 @@
   };
   var viewFor = {
     '': 'home', 'home': 'home', 'top': 'home',
-    'school': 'school', 'investor': 'investor', 'trade': 'trade',
+    'school': 'school', 'schools': 'school', 'investor': 'investor', 'trade': 'trade',
     'book': 'book', 'products': 'products', 'pricing': 'pricing',
     'founder': 'founder', 'about': 'founder', 'contact': 'contact'
   };
   var anchorFor = {
     'market-labs': ['school', 'market-labs'],
+    'marketlabs': ['school', 'market-labs'],
+    'learn': ['school', 'ecf-learn'],
     'ecf-learn': ['school', 'ecf-learn'],
     'sponsorship': ['school', 'sponsorship'],
     'pilot': ['school', 'pilot'],
@@ -1831,6 +1852,8 @@
     var view = 'home', anchor = null, navKey = null;
     if (anchorFor[h]) { view = anchorFor[h][0]; anchor = anchorFor[h][1]; navKey = h; }
     else if (viewFor[h]) { view = viewFor[h]; navKey = view; }
+    if (h === 'learn') navKey = 'school';
+    if (h === 'marketlabs') navKey = 'market-labs';
     document.querySelectorAll('.view').forEach(function(v){
       v.classList.toggle('active', v.getAttribute('data-view') === view);
     });
@@ -1876,7 +1899,7 @@
     pilot: 'Hello,\n\nWe are interested in a Market Labs pilot for one classroom. Please send us the pilot details.\n\nSchool / District:\nGrade level:\nContact name:\n',
     sponsor: 'Hello,\n\nWe are interested in sponsoring seats for students in our community. Please send us the sponsorship details.\n\nOrganization:\nSchool / community we would like the seats to serve:\nContact name:\n',
     grant: 'Hello,\n\nWe would like to discuss a grant or partnership. Please send us the details.\n\nOrganization:\nContact name:\n',
-    book: 'Hello,\n\nI am writing about The Book. Please let me know when the KDP listing is live.\n\nName:\n',
+    book: 'Hello,\n\nI am writing about The Book. I am interested in the book ($12.99 paperback) for our family / school / organization.\n\nName:\n',
     general: 'Hello,\n\n'
   };
   var mailtoBtn = document.getElementById('mailtoBtn');
