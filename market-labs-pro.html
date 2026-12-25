@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ECF Market Labs Pro — Paper Trading Desk (Grades 9–12 &amp; Adult)</title>
+<meta name="description" content="ECF Market Labs Pro: a paper-trading desk for grades 9-12 and adults. End-of-day candlestick charts, order ticket, portfolio and watchlist on a curated universe. Sample data, paper money, educational only — not investment advice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1677FF; --blue-soft:#4d9bff; --navy:#0D1B2A; --navy-2:#13263b; --navy-3:#1b3350;
+    --ink:#eaf2ff; --muted:#9fb3c8; --good:#19c37d; --bad:#ff5c6c; --gold:#ffcf4d; --gold-deep:#e0a92e;
+    --card:#15283f; --line:#24405f; --radius:16px;
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:'Montserrat',system-ui,sans-serif;background:
+      radial-gradient(1200px 600px at 50% -10%, #173253 0%, transparent 60%),
+      linear-gradient(180deg,#0b1726 0%, #0D1B2A 100%);
+    color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:16px 16px 48px}
+  .hidden{display:none!important}
+  button{font-family:inherit;cursor:pointer}
+  input,select{font-family:inherit}
+  .brand{display:flex;align-items:center;gap:12px;margin:4px 0 6px;flex-wrap:wrap}
+  .logobox{background:#fff;border-radius:12px;padding:9px 12px;display:grid;place-items:center;
+    box-shadow:0 6px 18px rgba(0,0,0,.35);flex:0 0 auto;font-weight:900;color:#0D1B2A;font-size:18px;letter-spacing:.5px}
+  .brand h1{font-size:22px;margin:0;letter-spacing:.2px;font-weight:800}
+  .brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+  .samplebar{margin:10px 0 14px;background:rgba(255,207,77,.12);border:1px solid var(--gold-deep);color:var(--gold);
+    border-radius:12px;padding:9px 14px;font-size:12.5px;font-weight:700;letter-spacing:.02em;text-align:center}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  .tabs button{background:var(--navy-2);border:1px solid var(--line);color:var(--muted);border-radius:999px;
+    padding:9px 18px;font-weight:700;font-size:13.5px;min-height:44px}
+  .tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+  .card h2{margin:0 0 4px;font-size:16px;font-weight:800}
+  .card .sub{color:var(--muted);font-size:12px;font-weight:600;margin-bottom:10px}
+  .grid{display:grid;grid-template-columns:320px 1fr 300px;gap:14px;align-items:start}
+  @media(max-width:980px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .join{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+  .join label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .join input{background:var(--navy);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px 12px;font-size:14px;font-weight:600;min-height:44px}
+  .btn{background:var(--blue);border:0;color:#fff;border-radius:11px;padding:11px 18px;font-weight:800;font-size:13.5px;min-height:44px}
+  .btn.gold{background:var(--gold);color:#0D1B2A}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .privacy{color:var(--muted);font-size:12px;font-weight:600;margin-top:8px}
+  .pfbar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:640px){.pfbar{grid-template-columns:1fr 1fr}}
+  .stat{background:var(--navy-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat .k{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{font-size:20px;font-weight:800;margin-top:3px}
+  .stat .d{font-size:12px;font-weight:700;margin-top:2px}
+  .up{color:var(--good)} .down{color:var(--bad)} .muted{color:var(--muted)}
+  .wl{max-height:560px;overflow:auto;margin:0 -6px;padding:0 6px}
+  .wl h3{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:14px 0 6px}
+  .wlrow{display:flex;justify-content:space-between;align-items:center;width:100%;background:transparent;border:0;
+    border-bottom:1px solid rgba(36,64,95,.55);color:var(--ink);padding:9px 6px;text-align:left;border-radius:8px;min-height:44px}
+  .wlrow:hover{background:var(--navy-3)}
+  .wlrow.sel{background:rgba(22,119,255,.16);outline:1px solid var(--blue)}
+  .wlrow .nm{font-weight:700;font-size:13.5px}
+  .wlrow .sym{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.05em}
+  .wlrow .px{text-align:right;font-weight:800;font-size:13.5px}
+  .wlrow .chg{font-size:11.5px;font-weight:700;text-align:right}
+  .charthead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .charthead .t{font-size:18px;font-weight:800}
+  .charthead .s{color:var(--muted);font-size:12px;font-weight:600}
+  .charthead .p{font-size:22px;font-weight:800;text-align:right}
+  .tf{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
+  .tf button{background:var(--navy-2);border:1px solid var(--line);color:var(--muted);border-radius:8px;
+    padding:7px 13px;font-weight:700;font-size:12px;min-height:36px}
+  .tf button.on{background:var(--gold);border-color:var(--gold);color:#0D1B2A}
+  canvas#chart{width:100%;height:300px;display:block}
+  .ohlc{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;font-weight:700;margin-top:8px}
+  .ohlc b{color:var(--ink)}
+  .side{display:flex;gap:8px;margin-bottom:12px}
+  .side button{flex:1;border-radius:11px;padding:12px;font-weight:800;font-size:14px;min-height:48px;
+    background:var(--navy-2);border:1px solid var(--line);color:var(--muted)}
+  .side button.buy.on{background:var(--good);border-color:var(--good);color:#06281a}
+  .side button.sell.on{background:var(--bad);border-color:var(--bad);color:#2b060b}
+  .ticket label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 5px}
+  .ticket input{width:100%;background:var(--navy);border:1px solid var(--line);color:var(--ink);
+    border-radius:10px;padding:12px;font-size:16px;font-weight:700;min-height:48px}
+  .quick{display:flex;gap:6px;margin-top:8px}
+  .quick button{flex:1;background:var(--navy-2);border:1px solid var(--line);color:var(--muted);
+    border-radius:8px;padding:8px 0;font-weight:700;font-size:12px;min-height:38px}
+  .est{display:flex;justify-content:space-between;font-size:13px;font-weight:700;padding:7px 0;border-bottom:1px dashed rgba(36,64,95,.7)}
+  .msg{font-size:12.5px;font-weight:700;margin-top:10px;min-height:18px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{color:var(--muted);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  td{padding:9px 6px;border-bottom:1px solid rgba(36,64,95,.55);text-align:right;font-weight:600;vertical-align:top}
+  td .sym{color:var(--muted);font-size:11px;font-weight:700}
+  .alloc{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--navy-2);margin:8px 0}
+  .alloc div{height:100%}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  @media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}}
+  .bar{height:10px;background:var(--navy-2);border-radius:5px;overflow:hidden;min-width:90px}
+  .bar i{display:block;height:100%;background:var(--blue)}
+  .bar i.gold{background:var(--gold-deep)}
+  .foot{color:var(--muted);font-size:12px;font-weight:600;line-height:1.65;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+  .pill{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;background:var(--navy-2);
+    border:1px solid var(--line);color:var(--muted);padding:4px 9px;border-radius:999px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">
+    <div class="logobox" aria-label="ECF Intelligence Platform">ECF</div>
+    <div>
+      <h1>Market Labs Pro</h1>
+      <small>Paper Trading Desk · Grades 9–12 &amp; Adult</small>
+    </div>
+    <span class="pill" style="margin-left:auto">PAPER MONEY</span>
+  </div>
+
+  <div class="samplebar">SAMPLE DATA — paper money, end-of-day. Simulation for education only. Not investment advice. No real trading.</div>
+
+  <div class="tabs" role="tablist" aria-label="Market Labs Pro views">
+    <button id="tab-desk" class="on" onclick="showView('desk')">Trading Desk</button>
+    <button id="tab-teacher" onclick="showView('teacher')">Teacher</button>
+    <button id="tab-parent" onclick="showView('parent')">Parent</button>
+    <button id="tab-district" onclick="showView('district')">District</button>
+  </div>
+
+  <!-- ============ DESK ============ -->
+  <section id="view-desk">
+    <div class="card">
+      <h2>Join your class desk</h2>
+      <div class="sub">Teacher code + team name only. Teams of 4–5. No student accounts, no emails, no personal data.</div>
+      <div class="join">
+        <div><label for="joinCode">Teacher code</label><input id="joinCode" placeholder="e.g. ECF-9A-74K2" autocomplete="off"></div>
+        <div><label for="teamName">Team name</label><input id="teamName" placeholder="e.g. Blue Chip Crew" autocomplete="off"></div>
+        <button class="btn gold" onclick="joinDesk()">Open desk</button>
+        <span id="joinState" class="muted" style="font-weight:700;font-size:13px"></span>
+      </div>
+      <div class="privacy">Privacy, plainly: this desk stores only a teacher code and a team name on this device. Nothing about individual students is collected.</div>
+    </div>
+
+    <div class="card">
+      <div class="pfbar">
+        <div class="stat"><div class="k">Portfolio value (paper)</div><div class="v" id="pfValue">$100,000.00</div><div class="d" id="pfChange">—</div></div>
+        <div class="stat"><div class="k">Cash / buying power</div><div class="v" id="pfCash">$100,000.00</div><div class="d muted">Starting paper cash: $100,000</div></div>
+        <div class="stat"><div class="k">Invested</div><div class="v" id="pfInvested">$0.00</div><div class="d muted" id="pfPositions">0 positions</div></div>
+        <div class="stat"><div class="k">Team</div><div class="v" id="pfTeam" style="font-size:16px;padding-top:4px">Not joined yet</div><div class="d muted" id="pfCode">Enter a teacher code above</div></div>
+      </div>
+      <div class="alloc" id="allocBar" aria-label="Portfolio allocation"></div>
+      <div class="legend" id="allocLegend"></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Watchlist</h2>
+        <div class="sub">Curated universe · 30 companies + 6 sector funds · sample end-of-day prices</div>
+        <div class="wl" id="watchlist"></div>
+      </div>
+
+      <div class="card">
+        <div class="charthead">
+          <div><div class="t" id="chName">—</div><div class="s" id="chSector">End-of-day · sample data</div></div>
+          <div><div class="p" id="chPrice">—</div><div id="chChange" style="text-align:right;font-weight:700;font-size:13px">—</div></div>
+        </div>
+        <div class="tf" id="tfTabs">
+          <button data-tf="5" onclick="setTF(5,this)">1W</button>
+          <button data-tf="21" onclick="setTF(21,this)">1M</button>
+          <button data-tf="63" class="on" onclick="setTF(63,this)">3M</button>
+          <button data-tf="252" onclick="setTF(252,this)">1Y</button>
+          <button id="lineToggle" onclick="toggleLine(this)" style="margin-left:auto">Line</button>
+        </div>
+        <canvas id="chart" aria-label="End-of-day candlestick chart, sample data"></canvas>
+        <div class="ohlc" id="ohlc"></div>
+        <div class="sub" style="margin-top:8px">Candles show each day's open, high, low and close. Green = closed up, red = closed down. Sample history for practice — not a real price record, and past movement never promises future results.</div>
+      </div>
+
+      <div class="card ticket">
+        <h2>Order ticket</h2>
+        <div class="sub" id="tkName">Select a company from the watchlist</div>
+        <div class="side">
+          <button id="sideBuy" class="buy on" onclick="setSide('buy')">BUY</button>
+          <button id="sideSell" class="sell" onclick="setSide('sell')">SELL</button>
+        </div>
+        <label for="shares">Shares</label>
+        <input id="shares" type="number" min="0" step="1" value="10" oninput="updateTicket()">
+        <div class="quick">
+          <button onclick="quickShares(1)">1</button>
+          <button onclick="quickShares(10)">10</button>
+          <button onclick="quickShares(50)">50</button>
+          <button onclick="quickMax()">Max</button>
+        </div>
+        <div style="margin-top:12px">
+          <div class="est"><span class="muted">Sample price</span><span id="estPrice">—</span></div>
+          <div class="est"><span class="muted">Estimated cost</span><span id="estCost">—</span></div>
+          <div class="est"><span class="muted">Cash after order</span><span id="estCash">—</span></div>
+          <div class="est"><span class="muted">You own</span><span id="estOwn">0 shares</span></div>
+        </div>
+        <button class="btn gold" id="placeBtn" style="width:100%;margin-top:14px" onclick="placeOrder()">Place paper order</button>
+        <div class="msg" id="ticketMsg" role="status"></div>
+        <div class="sub">Paper orders fill instantly at the sample end-of-day price. No real money moves. Whole shares only; you cannot spend cash you do not have or sell shares you do not own.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Positions</h2>
+      <div class="sub">What your team owns, what it cost, and what the sample market says it is worth today. Gains and losses here are practice numbers, not results.</div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>Company</th><th>Shares</th><th>Avg cost</th><th>Sample price</th><th>Value</th><th>Gain / loss</th><th></th></tr></thead>
+        <tbody id="posBody"></tbody>
+      </table></div>
+      <div id="posEmpty" class="muted" style="font-weight:600;font-size:13px;padding:8px 0">No positions yet. Pick a company, read its chart, and place your first paper order.</div>
+    </div>
+
+    <div class="card">
+      <h2>Order history</h2>
+      <div class="sub">Every paper order this team has placed on this device.</div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>When</th><th>Side</th><th>Company</th><th>Shares</th><th>Price</th><th>Total</th></tr></thead>
+        <tbody id="histBody"></tbody>
+      </table></div>
+      <div id="histEmpty" class="muted" style="font-weight:600;font-size:13px;padding:8px 0">No orders yet.</div>
+      <button class="btn ghost" style="margin-top:12px" onclick="resetDesk()">Reset desk to $100,000 paper cash</button>
+    </div>
+  </section>
+
+  <!-- ============ TEACHER ============ -->
+  <section id="view-teacher" class="hidden">
+    <div class="samplebar">SAMPLE DATA — paper money, end-of-day. Aggregate class view. No student names or personal data, ever.</div>
+    <div class="card">
+      <h2>Teacher — class tracking</h2>
+      <div class="sub">Sample class shown. Live tracking switches on when the ECF brain is connected; the shape below is what teachers and sponsors will see.</div>
+      <div class="join" style="margin-bottom:6px">
+        <div><label>Class join code</label><div style="font-size:24px;font-weight:900;letter-spacing:.05em">ECF-9A-74K2</div></div>
+        <div class="privacy" style="max-width:420px">Students join with this code and a team name (teams of 4–5) — no accounts, no emails.</div>
+        <button class="btn gold" style="margin-left:auto" onclick="exportSponsorCSV()">Export sponsor impact report (CSV)</button>
+      </div>
+    </div>
+    <div class="tiles" id="teacherTiles"></div>
+    <div class="card">
+      <h2>Teams</h2>
+      <div class="sub">Team names only — the unit of tracking is the team, never the individual student.</div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>Team</th><th>Lessons done</th><th>Quiz average</th><th>Paper orders</th><th>Positions</th><th>Desk activity</th></tr></thead>
+        <tbody id="teacherTeams"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h2>What sponsors receive</h2>
+      <div class="sub" style="margin-bottom:0">Documented community impact only: enrollment, completion, and aggregate quiz results. Never student names or personal data. We never promise or imply CRA credit, regulatory credit, or any examination benefit.</div>
+    </div>
+  </section>
+
+  <!-- ============ PARENT ============ -->
+  <section id="view-parent" class="hidden">
+    <div class="samplebar">SAMPLE DATA — paper money, end-of-day. Team progress only; no individual student data is stored.</div>
+    <div class="card">
+      <h2>Parent — follow your child's team</h2>
+      <div class="sub">Enter the code your child's teacher sent home. You will see the team's progress — lessons, quizzes, and paper-trading activity. There is no student account and nothing personal to log into.</div>
+      <div class="join">
+        <div><label for="parentCode">Teacher-issued code</label><input id="parentCode" placeholder="e.g. ECF-9A-74K2" autocomplete="off"></div>
+        <button class="btn gold" onclick="parentLookup()">See team progress</button>
+        <span id="parentState" class="muted" style="font-weight:700;font-size:13px"></span>
+      </div>
+    </div>
+    <div id="parentResult" class="hidden">
+      <div class="tiles" id="parentTiles"></div>
+      <div class="card">
+        <h2 id="parentTeamName">Team progress</h2>
+        <div class="sub">Sample team shown. Live progress switches on when the ECF brain is connected.</div>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th>Milestone</th><th>Progress</th><th></th></tr></thead>
+          <tbody id="parentRows"></tbody>
+        </table></div>
+        <div class="privacy">Paper portfolio value moves with sample prices and is a practice number — it is not a grade and not a promise of investment results. Ask your child what their team bought, and why. That conversation is the lesson.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DISTRICT ============ -->
+  <section id="view-district" class="hidden">
+    <div class="samplebar">SAMPLE DATA — paper money, end-of-day. District roll-up is aggregate only, across schools. No student names or personal data.</div>
+    <div class="card">
+      <h2>District — program roll-up</h2>
+      <div class="sub">Sample district shown. Live tracking switches on when the ECF brain is connected. Schools keep their own internal records; ECF reports documented progress and completion in aggregate.</div>
+      <button class="btn gold" onclick="exportDistrictCSV()">Export district summary (CSV)</button>
+    </div>
+    <div class="tiles" id="districtTiles"></div>
+    <div class="card">
+      <h2>Schools</h2>
+      <div class="sub">Enrollment, completion, and aggregate quiz gain by school.</div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>School</th><th>Classrooms</th><th>Students enrolled</th><th>Completion</th><th>Avg quiz gain</th><th>Teams active</th></tr></thead>
+        <tbody id="districtRows"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h2>Compliance posture</h2>
+      <div class="sub" style="margin-bottom:0">Educational simulation only — paper money, end-of-day sample data, not investment advice, no real trading. Aggregate reporting only; no student personal data is collected or shared. We never promise or imply CRA credit, regulatory credit, or any examination benefit.</div>
+    </div>
+  </section>
+
+  <div class="foot">
+    ECF Market Labs Pro · part of the ECF Intelligence Platform · Delaware.<br>
+    SAMPLE DATA — paper money, end-of-day. Company names and prices in this build are illustrative sample data for classroom practice.
+    Educational content only — not investment advice. Paper money only — no real trading. Past movement never promises future results.
+  </div>
+</div>
+
+<script>
+/* ================= CORE (testable, no DOM) ================= */
+var START_CASH = 100000;
+
+/* Curated universe: 6 sectors x 5 illustrative companies + 6 sector funds.
+   Sample names/prices for practice. The ECF brain will serve the real curated
+   EOD universe through the same shape: {sym,name,sector,seed,base,vol,drift}. */
+var UNIVERSE = [
+  /* Technology */
+  {sym:'SAPX',name:'Silicon Apex',sector:'Technology',seed:11,base:184,vol:.018,drift:.0006},
+  {sym:'CLDX',name:'Cloudline Systems',sector:'Technology',seed:12,base:96,vol:.022,drift:.0004},
+  {sym:'NWRK',name:'Northworks Chips',sector:'Technology',seed:13,base:142,vol:.026,drift:.0002},
+  {sym:'DTAQ',name:'Dataquarry',sector:'Technology',seed:14,base:58,vol:.030,drift:.0008},
+  {sym:'ORB', name:'Orbital Software',sector:'Technology',seed:15,base:221,vol:.016,drift:.0005},
+  /* Health Care */
+  {sym:'HLXB',name:'Helix Bio',sector:'Health Care',seed:21,base:77,vol:.028,drift:.0003},
+  {sym:'MEDC',name:'Medcore Health',sector:'Health Care',seed:22,base:164,vol:.013,drift:.0004},
+  {sym:'VAXN',name:'Vaxion Labs',sector:'Health Care',seed:23,base:43,vol:.034,drift:-.0002},
+  {sym:'CARE',name:'Carepath Clinics',sector:'Health Care',seed:24,base:88,vol:.015,drift:.0005},
+  {sym:'GENM',name:'Genmark Diagnostics',sector:'Health Care',seed:25,base:119,vol:.024,drift:.0006},
+  /* Financials */
+  {sym:'FRST',name:'First Harbor Bank',sector:'Financials',seed:31,base:64,vol:.014,drift:.0003},
+  {sym:'PYMT',name:'Paymint Financial',sector:'Financials',seed:32,base:132,vol:.020,drift:.0005},
+  {sym:'INSR',name:'Sureline Insurance',sector:'Financials',seed:33,base:91,vol:.012,drift:.0004},
+  {sym:'CAPL',name:'Capitol Lending',sector:'Financials',seed:34,base:37,vol:.025,drift:.0001},
+  {sym:'ASTM',name:'Assetmark Group',sector:'Financials',seed:35,base:208,vol:.017,drift:.0004},
+  /* Consumer */
+  {sym:'SHOP',name:'Shopfront Retail',sector:'Consumer',seed:41,base:112,vol:.019,drift:.0002},
+  {sym:'FOOD',name:'Freshfield Foods',sector:'Consumer',seed:42,base:54,vol:.011,drift:.0003},
+  {sym:'AUTO',name:'Autoline Motors',sector:'Consumer',seed:43,base:69,vol:.027,drift:.0001},
+  {sym:'HOME',name:'Homestead Goods',sector:'Consumer',seed:44,base:83,vol:.016,drift:.0004},
+  {sym:'PLAY',name:'Playfield Media',sector:'Consumer',seed:45,base:47,vol:.032,drift:.0007},
+  /* Energy & Materials */
+  {sym:'SOLR',name:'Solara Energy',sector:'Energy & Materials',seed:51,base:61,vol:.029,drift:.0005},
+  {sym:'PETR',name:'Petra Oil & Gas',sector:'Energy & Materials',seed:52,base:118,vol:.021,drift:.0000},
+  {sym:'WIND',name:'Windmere Power',sector:'Energy & Materials',seed:53,base:74,vol:.018,drift:.0006},
+  {sym:'STEL',name:'Steelworks Inc',sector:'Energy & Materials',seed:54,base:45,vol:.023,drift:.0002},
+  {sym:'MINR',name:'Minera Resources',sector:'Energy & Materials',seed:55,base:92,vol:.026,drift:.0003},
+  /* Industrials & Transport */
+  {sym:'RAIL',name:'Railway Continental',sector:'Industrials & Transport',seed:61,base:156,vol:.014,drift:.0004},
+  {sym:'AERO',name:'Aerodyne Aerospace',sector:'Industrials & Transport',seed:62,base:243,vol:.020,drift:.0005},
+  {sym:'SHIP',name:'Harborline Shipping',sector:'Industrials & Transport',seed:63,base:52,vol:.024,drift:.0001},
+  {sym:'BUIL',name:'Buildright Construction',sector:'Industrials & Transport',seed:64,base:98,vol:.017,drift:.0004},
+  {sym:'LOGX',name:'Logix Freight',sector:'Industrials & Transport',seed:65,base:127,vol:.015,drift:.0005},
+  /* Sector funds */
+  {sym:'ECTK',name:'ECF Technology Fund',sector:'Sector Funds',seed:71,base:150,vol:.013,drift:.0005,etf:true},
+  {sym:'ECHL',name:'ECF Health Care Fund',sector:'Sector Funds',seed:72,base:128,vol:.011,drift:.0004,etf:true},
+  {sym:'ECFN',name:'ECF Financials Fund',sector:'Sector Funds',seed:73,base:104,vol:.012,drift:.0003,etf:true},
+  {sym:'ECCN',name:'ECF Consumer Fund',sector:'Sector Funds',seed:74,base:116,vol:.012,drift:.0003,etf:true},
+  {sym:'ECEN',name:'ECF Energy Fund',sector:'Sector Funds',seed:75,base:89,vol:.016,drift:.0003,etf:true},
+  {sym:'ECIN',name:'ECF Industrials Fund',sector:'Sector Funds',seed:76,base:121,vol:.011,drift:.0004,etf:true}
+];
+var SECTORS = ['Technology','Health Care','Financials','Consumer','Energy & Materials','Industrials & Transport','Sector Funds'];
+var SECTOR_COLORS = {'Technology':'#1677FF','Health Care':'#19c37d','Financials':'#ffcf4d','Consumer':'#7a5cff',
+  'Energy & Materials':'#ff8a5c','Industrials & Transport':'#4dd0e1','Sector Funds':'#e0a92e','Cash':'#3a5572'};
+
+/* Deterministic sample EOD series (seeded) — same candles every load. */
+function rng(seed){var s=seed*2654435761%4294967296;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296;};}
+function genSeries(inst,days){
+  var r=rng(inst.seed),out=[],price=inst.base*(0.72+r()*0.2),i,open,close,hi,lo,shock;
+  for(i=0;i<days;i++){
+    open=price;
+    shock=(r()+r()+r()-1.5)/1.5;               /* approx normal */
+    close=Math.max(2,open*(1+inst.drift+shock*inst.vol));
+    hi=Math.max(open,close)*(1+r()*inst.vol*0.7);
+    lo=Math.min(open,close)*(1-r()*inst.vol*0.7);
+    out.push({o:+open.toFixed(2),h:+hi.toFixed(2),l:+lo.toFixed(2),c:+close.toFixed(2)});
+    price=close;
+  }
+  return out;
+}
+var SERIES={},PRICE={},PREV={};
+UNIVERSE.forEach(function(u){var s=genSeries(u,252);SERIES[u.sym]=s;PRICE[u.sym]=s[s.length-1].c;PREV[u.sym]=s[s.length-2].c;});
+function bySym(sym){for(var i=0;i<UNIVERSE.length;i++)if(UNIVERSE[i].sym===sym)return UNIVERSE[i];return null;}
+
+/* Portfolio state + order math */
+function newState(){return {cash:START_CASH,positions:{},history:[],code:'',team:''};}
+function portfolioValue(st){var v=st.cash;for(var s in st.positions)v+=st.positions[s].shares*PRICE[s];return v;}
+function investedValue(st){var v=0;for(var s in st.positions)v+=st.positions[s].shares*PRICE[s];return v;}
+function placeOrderCore(st,side,sym,shares){
+  shares=Math.floor(Number(shares));
+  if(!bySym(sym))return {ok:false,error:'Pick a company from the watchlist first.'};
+  if(!isFinite(shares)||shares<=0)return {ok:false,error:'Enter a whole number of shares, 1 or more.'};
+  var px=PRICE[sym],total=+(px*shares).toFixed(2),pos=st.positions[sym];
+  if(side==='buy'){
+    if(total>st.cash+0.001)return {ok:false,error:'Not enough paper cash. That order costs '+money(total)+' and you have '+money(st.cash)+'.'};
+    st.cash=+(st.cash-total).toFixed(2);
+    if(pos){pos.avgCost=+(((pos.avgCost*pos.shares)+total)/(pos.shares+shares)).toFixed(4);pos.shares+=shares;}
+    else st.positions[sym]={shares:shares,avgCost:px};
+  }else{
+    if(!pos||pos.shares<shares)return {ok:false,error:'Your team owns '+(pos?pos.shares:0)+' shares of '+sym+' — you cannot sell more than you own.'};
+    st.cash=+(st.cash+total).toFixed(2);
+    pos.shares-=shares;
+    if(pos.shares===0)delete st.positions[sym];
+  }
+  st.history.unshift({when:new Date().toISOString(),side:side,sym:sym,shares:shares,price:px,total:total});
+  return {ok:true,total:total,price:px};
+}
+function money(n){return '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function pct(n){return (n>=0?'+':'')+n.toFixed(2)+'%';}
+
+/* Sample aggregate tracking data (front-end shell; brain plugs in later) */
+var SAMPLE_TEACHER={code:'ECF-9A-74K2',enrolled:24,joined:22,lessonsTotal:13,completion:78,quizAvg:81,quizGain:19,
+  teams:[
+    {name:'Blue Chip Crew',lessons:11,quiz:86,orders:14,positions:6},
+    {name:'Dividend Divas',lessons:12,quiz:89,orders:11,positions:5},
+    {name:'Bear Market Bandits',lessons:9,quiz:76,orders:17,positions:7},
+    {name:'Index Fund Fan Club',lessons:13,quiz:92,orders:6,positions:3},
+    {name:'Penny Stock Pirates',lessons:8,quiz:71,orders:21,positions:8},
+    {name:'Compound Interest Club',lessons:10,quiz:80,orders:9,positions:4}
+  ]};
+var SAMPLE_DISTRICT={schools:[
+    {name:'W. Reily Brown Middle',classrooms:2,enrolled:52,completion:81,gain:21,teams:11},
+    {name:'David E. Robinson Middle',classrooms:2,enrolled:48,completion:76,gain:18,teams:10},
+    {name:'Caesar Rodney High',classrooms:1,enrolled:24,completion:78,gain:19,teams:6}
+  ]};
+function districtTotals(){var t={classrooms:0,enrolled:0,teams:0,comp:0,gain:0};
+  SAMPLE_DISTRICT.schools.forEach(function(s){t.classrooms+=s.classrooms;t.enrolled+=s.enrolled;t.teams+=s.teams;
+    t.comp+=s.completion*s.enrolled;t.gain+=s.gain*s.enrolled;});
+  t.comp=Math.round(t.comp/t.enrolled);t.gain=Math.round(t.gain/t.enrolled);return t;}
+
+if(typeof module!=='undefined'&&module.exports){
+  module.exports={UNIVERSE:UNIVERSE,SERIES:SERIES,PRICE:PRICE,newState:newState,placeOrderCore:placeOrderCore,
+    portfolioValue:portfolioValue,investedValue:investedValue,districtTotals:districtTotals,START_CASH:START_CASH};
+}
+
+/* ================= UI (browser only) ================= */
+if(typeof document!=='undefined'){
+var state=newState(),sel='SAPX',side='buy',tfDays=63,lineMode=false;
+try{var saved=localStorage.getItem('ecf-mlp-v1');if(saved){var p=JSON.parse(saved);
+  if(p&&typeof p.cash==='number'&&p.positions)state=p;}}catch(e){}
+function save(){try{localStorage.setItem('ecf-mlp-v1',JSON.stringify(state));}catch(e){}}
+function el(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+function showView(v){
+  ['desk','teacher','parent','district'].forEach(function(k){
+    el('view-'+k).classList.toggle('hidden',k!==v);
+    el('tab-'+k).classList.toggle('on',k===v);
+  });
+  if(v==='desk')drawChart();
+}
+function joinDesk(){
+  var code=el('joinCode').value.trim(),team=el('teamName').value.trim();
+  if(!code||!team){el('joinState').textContent='Enter both the teacher code and a team name.';return;}
+  state.code=code;state.team=team;save();
+  el('joinState').textContent='Desk open for '+team+'. Paper cash: '+money(state.cash)+'.';
+  renderAll();
+}
+function renderWatchlist(){
+  var html='';
+  SECTORS.forEach(function(sec){
+    html+='<h3>'+esc(sec)+'</h3>';
+    UNIVERSE.filter(function(u){return u.sector===sec;}).forEach(function(u){
+      var ch=(PRICE[u.sym]-PREV[u.sym])/PREV[u.sym]*100;
+      html+='<button class="wlrow'+(u.sym===sel?' sel':'')+'" onclick="selectSym(\''+u.sym+'\')">'
+        +'<span><span class="nm">'+esc(u.name)+'</span><br><span class="sym">'+u.sym+(u.etf?' · FUND':'')+'</span></span>'
+        +'<span><span class="px">'+money(PRICE[u.sym])+'</span><br><span class="chg '+(ch>=0?'up':'down')+'">'+pct(ch)+'</span></span></button>';
+    });
+  });
+  el('watchlist').innerHTML=html;
+}
+function selectSym(sym){sel=sym;renderWatchlist();renderChartHead();drawChart();updateTicket();}
+function setTF(days,btn){tfDays=days;
+  var bs=el('tfTabs').querySelectorAll('button[data-tf]');
+  bs.forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-tf')===days);});
+  drawChart();}
+function toggleLine(btn){lineMode=!lineMode;btn.classList.toggle('on',lineMode);btn.textContent=lineMode?'Candles':'Line';drawChart();}
+function renderChartHead(){
+  var u=bySym(sel),ch=(PRICE[sel]-PREV[sel])/PREV[sel]*100;
+  el('chName').textContent=u.name+' ('+u.sym+')';
+  el('chSector').textContent=u.sector+' · End-of-day · sample data';
+  el('chPrice').textContent=money(PRICE[sel]);
+  var c=el('chChange');c.textContent=(ch>=0?'▲ ':'▼ ')+pct(ch)+' today (sample)';
+  c.className=ch>=0?'up':'down';c.style.textAlign='right';c.style.fontWeight='700';c.style.fontSize='13px';
+  var s=SERIES[sel],last=s[s.length-1];
+  el('ohlc').innerHTML='<span>Open <b>'+money(last.o)+'</b></span><span>High <b>'+money(last.h)+'</b></span>'
+    +'<span>Low <b>'+money(last.l)+'</b></span><span>Close <b>'+money(last.c)+'</b></span>'
+    +'<span class="muted">Sample end-of-day bar</span>';
+  el('tkName').textContent=u.name+' ('+u.sym+') · '+u.sector;
+}
+function drawChart(){
+  var cv=el('chart');if(!cv||!cv.getContext)return;
+  var dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+  if(!W)return;
+  cv.width=W*dpr;cv.height=H*dpr;
+  var ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,W,H);
+  var data=SERIES[sel].slice(-tfDays),padL=6,padR=56,padT=10,padB=18;
+  var hi=-1e9,lo=1e9;
+  data.forEach(function(d){hi=Math.max(hi,d.h);lo=Math.min(lo,d.l);});
+  var span=(hi-lo)||1;hi+=span*.06;lo-=span*.06;
+  var iw=W-padL-padR,ih=H-padT-padB;
+  function X(i){return padL+iw*(i+0.5)/data.length;}
+  function Y(v){return padT+ih*(1-(v-lo)/(hi-lo));}
+  ctx.strokeStyle='#24405f';ctx.setLineDash([2,4]);ctx.lineWidth=1;
+  ctx.fillStyle='#9fb3c8';ctx.font='600 10.5px Montserrat,sans-serif';ctx.textAlign='left';
+  for(var g=0;g<=4;g++){var v=lo+(hi-lo)*g/4,y=Y(v);
+    ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+iw,y);ctx.stroke();
+    ctx.fillText('$'+v.toFixed(0),padL+iw+6,y+3);}
+  ctx.setLineDash([]);
+  if(lineMode){
+    ctx.strokeStyle='#1677FF';ctx.lineWidth=2.2;ctx.beginPath();
+    data.forEach(function(d,i){i===0?ctx.moveTo(X(i),Y(d.c)):ctx.lineTo(X(i),Y(d.c));});
+    ctx.stroke();
+    ctx.lineTo(X(data.length-1),padT+ih);ctx.lineTo(X(0),padT+ih);ctx.closePath();
+    ctx.fillStyle='rgba(22,119,255,.14)';ctx.fill();
+  }else{
+    var bw=Math.max(1.5,iw/data.length*0.62);
+    data.forEach(function(d,i){
+      var up=d.c>=d.o,col=up?'#19c37d':'#ff5c6c',x=X(i);
+      ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(x,Y(d.h));ctx.lineTo(x,Y(d.l));ctx.stroke();
+      var y1=Y(Math.max(d.o,d.c)),y2=Y(Math.min(d.o,d.c));
+      ctx.fillRect(x-bw/2,y1,bw,Math.max(1.2,y2-y1));
+    });
+  }
+  ctx.fillStyle='#9fb3c8';ctx.textAlign='left';
+  ctx.fillText(tfDays<=5?'Last 5 trading days':tfDays<=21?'Last month':tfDays<=63?'Last 3 months':'Last year',padL,H-4);
+  ctx.textAlign='right';ctx.fillText('SAMPLE EOD',padL+iw,H-4);
+}
+function setSide(s){side=s;
+  el('sideBuy').classList.toggle('on',s==='buy');
+  el('sideSell').classList.toggle('on',s==='sell');
+  el('placeBtn').textContent=s==='buy'?'Place paper buy order':'Place paper sell order';
+  updateTicket();}
+function quickShares(n){el('shares').value=n;updateTicket();}
+function quickMax(){
+  if(side==='buy')el('shares').value=Math.max(0,Math.floor(state.cash/PRICE[sel]));
+  else el('shares').value=state.positions[sel]?state.positions[sel].shares:0;
+  updateTicket();}
+function updateTicket(){
+  var n=Math.floor(Number(el('shares').value)||0),px=PRICE[sel],total=px*n;
+  el('estPrice').textContent=money(px);
+  el('estCost').textContent=n>0?money(total):'—';
+  el('estCash').textContent=money(side==='buy'?state.cash-total:state.cash+total);
+  el('estOwn').textContent=(state.positions[sel]?state.positions[sel].shares:0)+' shares';
+  var bad=n<=0||(side==='buy'&&total>state.cash+0.001)||
+    (side==='sell'&&(!state.positions[sel]||state.positions[sel].shares<n));
+  el('placeBtn').disabled=bad;
+}
+function placeOrder(){
+  var n=el('shares').value;
+  var r=placeOrderCore(state,side,sel,n);
+  var m=el('ticketMsg');
+  if(!r.ok){m.textContent=r.error;m.className='msg down';return;}
+  save();
+  m.textContent=(side==='buy'?'Bought ':'Sold ')+Math.floor(Number(n))+' shares of '+sel+' at '+money(r.price)
+    +' — '+money(r.total)+' paper money. Cash now '+money(state.cash)+'.';
+  m.className='msg up';
+  renderAll();
+}
+function renderPortfolio(){
+  var val=portfolioValue(state),inv=investedValue(state),chg=(val-START_CASH)/START_CASH*100;
+  el('pfValue').textContent=money(val);
+  var pc=el('pfChange');
+  pc.textContent=(val===START_CASH?'At starting paper cash':pct(chg)+' vs $100,000 start (practice number)');
+  pc.className='d '+(chg>0?'up':chg<0?'down':'muted');
+  el('pfCash').textContent=money(state.cash);
+  el('pfInvested').textContent=money(inv);
+  var n=Object.keys(state.positions).length;
+  el('pfPositions').textContent=n+(n===1?' position':' positions');
+  el('pfTeam').textContent=state.team||'Not joined yet';
+  el('pfCode').textContent=state.code?('Teacher code '+state.code):'Enter a teacher code above';
+  /* allocation by sector + cash */
+  var bySec={Cash:state.cash};
+  for(var s in state.positions){var sec=bySym(s).sector;
+    bySec[sec]=(bySec[sec]||0)+state.positions[s].shares*PRICE[s];}
+  var bar='',leg='';
+  Object.keys(bySec).forEach(function(k){
+    var w=val>0?bySec[k]/val*100:0;if(w<=0)return;
+    bar+='<div style="width:'+w.toFixed(2)+'%;background:'+SECTOR_COLORS[k]+'"></div>';
+    leg+='<span><i style="background:'+SECTOR_COLORS[k]+'"></i>'+esc(k)+' '+w.toFixed(0)+'%</span>';
+  });
+  el('allocBar').innerHTML=bar;el('allocLegend').innerHTML=leg;
+}
+function renderPositions(){
+  var syms=Object.keys(state.positions).sort(),html='';
+  syms.forEach(function(s){
+    var p=state.positions[s],u=bySym(s),val=p.shares*PRICE[s],gl=(PRICE[s]-p.avgCost)*p.shares;
+    var glp=p.avgCost>0?(PRICE[s]-p.avgCost)/p.avgCost*100:0;
+    html+='<tr><td><b>'+esc(u.name)+'</b><br><span class="sym">'+s+' · '+esc(u.sector)+'</span></td>'
+      +'<td>'+p.shares+'</td><td>'+money(p.avgCost)+'</td><td>'+money(PRICE[s])+'</td><td>'+money(val)+'</td>'
+      +'<td class="'+(gl>=0?'up':'down')+'">'+(gl>=0?'+':'−')+money(Math.abs(gl)).slice(0)+'<br><span class="sym">'+pct(glp)+'</span></td>'
+      +'<td><button class="btn ghost" style="padding:7px 12px;min-height:38px" onclick="selectSym(\''+s+'\');setSide(\'sell\');quickMax()">Sell</button></td></tr>';
+  });
+  el('posBody').innerHTML=html;
+  el('posEmpty').classList.toggle('hidden',syms.length>0);
+}
+function renderHistory(){
+  var html='';
+  state.history.slice(0,30).forEach(function(h){
+    var u=bySym(h.sym),d=new Date(h.when);
+    html+='<tr><td>'+d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' '
+      +d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+'</td>'
+      +'<td class="'+(h.side==='buy'?'up':'down')+'"><b>'+h.side.toUpperCase()+'</b></td>'
+      +'<td><b>'+esc(u?u.name:h.sym)+'</b> <span class="sym">'+h.sym+'</span></td>'
+      +'<td>'+h.shares+'</td><td>'+money(h.price)+'</td><td>'+money(h.total)+'</td></tr>';
+  });
+  el('histBody').innerHTML=html;
+  el('histEmpty').classList.toggle('hidden',state.history.length>0);
+}
+function resetDesk(){
+  if(!confirm('Reset this desk to $100,000 paper cash? Positions and order history on this device will clear.'))return;
+  var code=state.code,team=state.team;
+  state=newState();state.code=code;state.team=team;save();
+  el('ticketMsg').textContent='Desk reset. $100,000 paper cash, clean slate.';
+  el('ticketMsg').className='msg muted';
+  renderAll();
+}
+function tile(k,v,d){return '<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="d muted">'+d+'</div></div>';}
+function renderTeacher(){
+  var t=SAMPLE_TEACHER;
+  el('teacherTiles').innerHTML=
+    tile('Students joined',t.joined+' / '+t.enrolled,'via teacher code, no accounts')
+    +tile('Lesson completion',t.completion+'%','of '+t.lessonsTotal+' lessons, class aggregate')
+    +tile('Quiz average',t.quizAvg+'%','aggregate across teams')
+    +tile('Avg quiz gain','+'+t.quizGain+' pts','first attempt to latest, aggregate');
+  el('teacherTeams').innerHTML=t.teams.map(function(tm){
+    var w=Math.round(tm.lessons/t.lessonsTotal*100);
+    return '<tr><td><b>'+esc(tm.name)+'</b></td>'
+      +'<td>'+tm.lessons+' / '+t.lessonsTotal+'</td><td>'+tm.quiz+'%</td>'
+      +'<td>'+tm.orders+'</td><td>'+tm.positions+'</td>'
+      +'<td><div class="bar"><i style="width:'+w+'%"></i></div></td></tr>';
+  }).join('');
+}
+function parentLookup(){
+  var code=el('parentCode').value.trim();
+  if(!code){el('parentState').textContent='Enter the code from your child\'s teacher.';return;}
+  el('parentState').textContent='Showing sample team progress for code '+code+'.';
+  el('parentResult').classList.remove('hidden');
+  var tm=SAMPLE_TEACHER.teams[0];
+  el('parentTeamName').textContent=tm.name+' — team progress (sample)';
+  el('parentTiles').innerHTML=
+    tile('Lessons completed',tm.lessons+' / '+SAMPLE_TEACHER.lessonsTotal,'team aggregate')
+    +tile('Quiz average',tm.quiz+'%','team aggregate')
+    +tile('Paper orders placed',tm.orders,'practice trades, no real money')
+    +tile('Companies owned',tm.positions,'paper positions across sectors');
+  var rows=[['Lessons',tm.lessons,SAMPLE_TEACHER.lessonsTotal],['Quiz mastery',tm.quiz,100],
+    ['Desk activity (orders)',Math.min(tm.orders,20),20]];
+  el('parentRows').innerHTML=rows.map(function(r){
+    var w=Math.round(r[1]/r[2]*100);
+    return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+' / '+r[2]+'</td>'
+      +'<td><div class="bar"><i class="gold" style="width:'+w+'%"></i></div></td></tr>';
+  }).join('');
+}
+function renderDistrict(){
+  var t=districtTotals();
+  el('districtTiles').innerHTML=
+    tile('Schools',SAMPLE_DISTRICT.schools.length,'in this sample roll-up')
+    +tile('Students enrolled',t.enrolled,'across '+t.classrooms+' classrooms')
+    +tile('Completion',t.comp+'%','enrollment-weighted aggregate')
+    +tile('Avg quiz gain','+'+t.gain+' pts','aggregate, no student data');
+  el('districtRows').innerHTML=SAMPLE_DISTRICT.schools.map(function(s){
+    return '<tr><td><b>'+esc(s.name)+'</b></td><td>'+s.classrooms+'</td><td>'+s.enrolled+'</td>'
+      +'<td>'+s.completion+'%</td><td>+'+s.gain+' pts</td><td>'+s.teams+'</td></tr>';
+  }).join('');
+}
+function downloadCSV(name,rows){
+  var csv=rows.map(function(r){return r.map(function(c){
+    c=String(c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(',');}).join('\n');
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+function exportSponsorCSV(){
+  var t=SAMPLE_TEACHER,rows=[['ECF Market Labs Pro — Sponsor Impact Report (SAMPLE DATA)'],
+    ['Class code',t.code],['Students enrolled',t.enrolled],['Students joined',t.joined],
+    ['Lesson completion %',t.completion],['Quiz average %',t.quizAvg],['Average quiz gain (pts)',t.quizGain],
+    [],['Team','Lessons done','Lessons total','Quiz average %','Paper orders','Positions']];
+  t.teams.forEach(function(tm){rows.push([tm.name,tm.lessons,t.lessonsTotal,tm.quiz,tm.orders,tm.positions]);});
+  rows.push([],['Aggregate only. No student names or personal data.'],
+    ['We never promise or imply CRA credit, regulatory credit, or any examination benefit.'],
+    ['Educational simulation only - paper money, sample end-of-day data, not investment advice.']);
+  downloadCSV('ecf-sponsor-impact-report-sample.csv',rows);
+}
+function exportDistrictCSV(){
+  var t=districtTotals(),rows=[['ECF Market Labs Pro — District Summary (SAMPLE DATA)'],
+    ['Schools',SAMPLE_DISTRICT.schools.length],['Classrooms',t.classrooms],['Students enrolled',t.enrolled],
+    ['Completion % (weighted)',t.comp],['Average quiz gain (pts)',t.gain],[],
+    ['School','Classrooms','Students enrolled','Completion %','Avg quiz gain (pts)','Teams active']];
+  SAMPLE_DISTRICT.schools.forEach(function(s){rows.push([s.name,s.classrooms,s.enrolled,s.completion,s.gain,s.teams]);});
+  rows.push([],['Aggregate only. No student names or personal data.'],
+    ['We never promise or imply CRA credit, regulatory credit, or any examination benefit.'],
+    ['Educational simulation only - paper money, sample end-of-day data, not investment advice.']);
+  downloadCSV('ecf-district-summary-sample.csv',rows);
+}
+function renderAll(){
+  renderWatchlist();renderChartHead();drawChart();updateTicket();
+  renderPortfolio();renderPositions();renderHistory();
+}
+renderTeacher();renderDistrict();renderAll();
+window.addEventListener('resize',drawChart);
+}
+</script>
+</body>
+</html>

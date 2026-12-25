@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ECF Market Labs — Bull Run</title>
+<meta name="claude:search" content="ECF Market Labs Bull Run: a push-your-luck paper-trading game for schools and families. Read the day's News to spot hot and cold sectors, spread money across sectors and their industry leaders, then ride the rally tick by tick — Cash Out to bank your gains or Ride Again for more, but each ride raises the chance of a Correction. Solo, Versus (each player plays a full game then standings), and Teams modes. Smart Score rewards diversifying, reading the snapshot, and cashing out in time over greedy all-in rides. Educational simulation, not investment advice.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1677FF; --blue-soft:#4d9bff; --navy:#0D1B2A; --navy-2:#13263b; --navy-3:#1b3350;
+    --ink:#eaf2ff; --muted:#9fb3c8; --good:#19c37d; --bad:#ff5c6c; --gold:#ffcf4d; --purple:#7a5cff;
+    --card:#15283f; --line:#24405f; --radius:16px;
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:'Montserrat',system-ui,sans-serif;background:
+      radial-gradient(1200px 600px at 50% -10%, #173253 0%, transparent 60%),
+      linear-gradient(180deg,#0b1726 0%, #0D1B2A 100%);
+    color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%;
+    padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);}
+  .wrap{max-width:720px;margin:0 auto;padding:16px 16px 48px}
+  .hidden{display:none!important}
+  button{font-family:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <style>
+    .brand{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+    .logobox{background:#fff;border-radius:12px;padding:9px 12px;display:grid;place-items:center;
+      box-shadow:0 6px 18px rgba(0,0,0,.35);flex:0 0 auto;font-weight:900;color:#0D1B2A;font-size:18px;letter-spacing:.5px}
+    .brand h1{font-size:20px;margin:0;letter-spacing:.2px;font-weight:800}
+    .brand small{display:block;color:var(--muted);font-weight:600;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase}
+  </style>
+  <div class="brand">
+    <div class="logobox">ECF</div>
+    <div><h1>Market&nbsp;Labs <span style="font-size:11px;color:var(--gold);font-weight:700">· BULL RUN</span></h1>
+      <small>Ernest Capital Flow Intelligence Platform</small></div>
+  </div>
+
+  <style>
+    .nav{display:flex;gap:6px;background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:16px}
+    .nav button{flex:1;border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13px;padding:9px 4px;border-radius:10px}
+    .nav button[aria-selected=true]{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(22,119,255,.4)}
+  </style>
+  <nav class="nav" role="tablist">
+    <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button role="tab" data-tab="challenge" aria-selected="false">Play</button>
+    <button role="tab" data-tab="leaderboard" aria-selected="false">Leaderboard</button>
+    <button role="tab" data-tab="learn" aria-selected="false">Learn</button>
+  </nav>
+
+  <style>
+    .scorebar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+    .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;text-align:center}
+    .stat .k{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;font-weight:700}
+    .stat .v{font-size:20px;font-weight:800;margin-top:3px}
+    .stat .v.smart{color:var(--gold)}
+  </style>
+  <div class="scorebar hidden" id="scorebar">
+    <div class="stat"><div class="k" id="s-who-k">Portfolio</div><div class="v" id="s-port">$1,000</div></div>
+    <div class="stat"><div class="k">Smart Score</div><div class="v smart" id="s-smart">0</div></div>
+    <div class="stat"><div class="k">Run</div><div class="v" id="s-round">1/10</div></div>
+  </div>
+
+  <style>
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+    .tag{display:inline-block;background:rgba(255,207,77,.16);color:var(--gold);font-weight:700;font-size:11px;padding:4px 10px;border-radius:999px;letter-spacing:.3px}
+    h2{font-size:24px;margin:.2em 0 .3em;font-weight:900;line-height:1.12}
+    .cta{width:100%;margin-top:16px;border:0;border-radius:13px;padding:15px;font-size:16px;font-weight:800;color:#fff;
+      background:linear-gradient(145deg,var(--blue),#0b57d0);box-shadow:0 8px 22px rgba(22,119,255,.38);transition:transform .12s}
+    .cta:active{transform:scale(.98)}
+    .lesson{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13.5px;color:var(--ink);line-height:1.5}
+    .lesson .dot{flex:0 0 auto;width:24px;height:24px;border-radius:7px;background:var(--navy-3);display:grid;place-items:center;font-size:14px}
+    .finalline{text-align:center;color:var(--muted);font-size:13px;margin-top:4px}
+  </style>
+
+  <!-- OVERVIEW -->
+  <section id="tab-overview" class="tabpane">
+    <div class="panel">
+      <span class="tag">SEASON 1 · THE BULL RUN</span>
+      <h2>Ride the rally — but don't get greedy.</h2>
+      <p style="color:var(--muted);line-height:1.55;font-size:14.5px;margin:.3em 0">
+        Read the <b style="color:var(--ink)">News</b>, spot the hot and cold <b style="color:var(--ink)">sectors</b>, spread your fake money across them, then ride the market up — tick by tick. <b style="color:var(--ink)">Cash Out</b> to bank your gains, or <b style="color:var(--ink)">Ride Again</b> for more… if you dare the Correction.</p>
+      <div class="lesson"><div class="dot">📰</div><div><b>Read the News → pick Sectors.</b> Good news heats a sector up (fast, but crashes hardest); bad news cools it. Spread out and follow the headlines.</div></div>
+      <div class="lesson"><div class="dot">🎢</div><div><b>Push your luck.</b> Every extra ride grows your gains — and the chance a 🐻 Correction wipes them.</div></div>
+      <div class="lesson"><div class="dot">🧠</div><div><b>Smart Score beats luck.</b> Diversify, don't over-load hot sectors, and cash out in time.</div></div>
+      <div class="lesson"><div class="dot">🏁</div><div><b>Solo, Versus, or Teams</b> — everyone plays a full game, then standings show who won.</div></div>
+      <button class="cta" id="btn-go-challenge" style="background:linear-gradient(145deg,var(--gold),#e0a92e);color:#0D1B2A">Start the Bull Run →</button>
+    </div>
+  </section>
+
+  <!-- CHALLENGE -->
+  <section id="tab-challenge" class="tabpane hidden">
+
+    <!-- start -->
+    <div id="screen-start" class="panel">
+      <span class="tag">BULL RUN</span>
+      <h2>How long can you ride?</h2>
+      <p style="color:var(--muted);line-height:1.55;font-size:14.5px">Spread across sectors, ride the rally, and cash out before the Correction. Reading the news and diversifying is how you beat luck.</p>
+      <div id="season-pick" style="margin-top:16px">
+        <div style="font-weight:700;font-size:13.5px;margin-bottom:8px">Season length <span style="color:var(--muted);font-weight:600">— runs each player gets</span></div>
+        <div id="rounds-row" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      </div>
+      <div style="display:grid;gap:10px;margin-top:18px">
+        <button class="cta" id="btn-solo">👤 Solo (practice)</button>
+        <button class="cta" id="btn-versus" style="background:linear-gradient(145deg,var(--purple),#5a3fd6);box-shadow:0 8px 22px rgba(122,92,255,.3)">🏁 Versus — Players (each plays a full game)</button>
+        <button class="cta" id="btn-teams" style="background:linear-gradient(145deg,#2aa56b,#12a567);box-shadow:0 8px 22px rgba(25,195,125,.3)">👥 Teams (class vs class / vs a school)</button>
+      </div>
+      <div id="roster-setup" class="hidden" style="margin-top:16px;border-top:1px solid var(--line);padding-top:16px">
+        <div id="roster-title" style="font-weight:700;font-size:13.5px;margin-bottom:9px">Add players</div>
+        <div id="roster-countlabel" style="font-size:12px;color:var(--muted);margin-bottom:6px">How many players?</div>
+        <div id="count-row" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"></div>
+        <div id="roster-hint" style="font-size:11.5px;color:var(--muted);margin-bottom:11px">Each one plays a full game; then you'll see who won. Leave a name blank to auto-name.</div>
+        <div id="name-rows" style="display:grid;gap:8px;max-height:260px;overflow:auto;padding-right:4px"></div>
+        <button class="cta" id="btn-roster-start">Start the Match →</button>
+      </div>
+    </div>
+
+    <!-- pass -->
+    <div id="screen-pass" class="panel hidden" style="text-align:center">
+      <span class="tag" id="pass-tag">PASS THE DEVICE</span>
+      <div style="font-size:44px;margin:14px 0 4px">🔒 ➡️ 🙂</div>
+      <h2 id="pass-name" style="margin:0 0 2px">Your turn</h2>
+      <div class="finalline" id="pass-sub"></div>
+      <div class="finalline" id="pass-progress" style="margin-top:8px"></div>
+      <button class="cta" id="btn-pass-go">Start my game →</button>
+    </div>
+
+    <!-- allocate -->
+    <style>
+      .roundhead{display:flex;justify-content:space-between;align-items:baseline;margin:2px 2px 10px}
+      .roundhead h3{margin:0;font-size:16px;font-weight:800}
+      .budget{font-weight:800;color:var(--gold);font-size:15px}
+      .budget small{color:var(--muted);font-weight:600;font-size:11px}
+      .sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+      .sec .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+      .sec .nm{font-weight:800;font-size:15px}
+      .sec .ld{color:var(--muted);font-size:11.5px;font-weight:600}
+      .heat{font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.3px;white-space:nowrap}
+      .heat.hot{background:rgba(255,92,108,.16);color:var(--bad)}
+      .heat.warm{background:rgba(255,207,77,.16);color:var(--gold)}
+      .heat.cold{background:rgba(25,195,125,.16);color:var(--good)}
+      .alloc{display:flex;align-items:center;gap:10px;margin-top:10px}
+      .alloc .amt{flex:1;text-align:center;font-weight:800;font-size:16px;background:var(--navy-2);border-radius:10px;padding:8px}
+      .step{width:44px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--navy-3);color:#fff;font-size:20px;font-weight:800;display:grid;place-items:center}
+      .step:active{background:var(--blue)}
+      .bar{height:6px;border-radius:4px;background:var(--navy-3);margin-top:9px;overflow:hidden}
+      .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-soft));width:0%}
+      .run{width:100%;margin-top:4px;border:0;border-radius:13px;padding:15px;font-size:16px;font-weight:800;color:#0D1B2A;
+        background:linear-gradient(145deg,var(--gold),#e0a92e);box-shadow:0 8px 22px rgba(255,207,77,.3)}
+      .run:disabled{background:var(--navy-3);box-shadow:none;color:var(--muted)}
+      .snap{font-size:12px;color:var(--muted);background:var(--navy-2);border-radius:10px;padding:11px 12px;margin-bottom:12px;line-height:1.5}
+      .snap b{color:var(--ink)}
+      .newshdr{font-size:13px;color:var(--ink);margin-bottom:9px}
+      .newshdr span{color:var(--muted);font-weight:600;font-size:11.5px}
+      .nrow{display:flex;align-items:center;gap:8px;justify-content:space-between;background:var(--navy-3);border-radius:9px;padding:8px 10px;margin-bottom:6px}
+      .nrow .nt{font-size:12.5px;color:var(--ink);font-weight:600;line-height:1.35}
+      .ntag{flex:0 0 auto;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.2px;white-space:nowrap}
+      .ntag.hot{background:rgba(255,92,108,.16);color:var(--bad)}
+      .ntag.cold{background:rgba(25,195,125,.16);color:var(--good)}
+      .newstip{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+    </style>
+    <div id="screen-round" class="hidden">
+      <div class="roundhead"><h3 id="round-title">Run 1</h3>
+        <div class="budget">$<span id="remaining">1000</span> <small>to place</small></div></div>
+      <div class="snap" id="snapshot"></div>
+      <div id="sectors"></div>
+      <button class="run" id="btn-run" disabled>Place all your money to continue</button>
+      <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:8px">Spread across 3+ sectors and keep hot sectors under 40% to boost your Smart Score.</div>
+    </div>
+
+    <!-- the ride -->
+    <style>
+      .meter{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center;margin-bottom:12px}
+      .meter .big{font-size:46px;font-weight:900;color:var(--good);margin:4px 0;line-height:1}
+      .meter .gain{font-size:14px;color:var(--muted);font-weight:700}
+      .ridebar{height:10px;border-radius:6px;background:var(--navy-3);margin:14px 0 4px;overflow:hidden}
+      .ridebar > i{display:block;height:100%;background:linear-gradient(90deg,var(--good),var(--gold));width:0%;transition:width .25s}
+      .riskline{font-size:12px;color:var(--muted);margin-top:6px}
+      .riskline b{color:var(--bad)}
+      .twobtn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+      .bcash{border:0;border-radius:13px;padding:16px;font-size:15px;font-weight:800;color:#0D1B2A;background:linear-gradient(145deg,var(--gold),#e0a92e)}
+      .bride{border:0;border-radius:13px;padding:16px;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(145deg,var(--good),#12a567)}
+      .bcash:active,.bride:active{transform:scale(.98)}
+    </style>
+    <div id="screen-run" class="panel hidden">
+      <span class="tag" id="run-tag">THE RUN · Run 1</span>
+      <div class="meter">
+        <div class="gain">Gains banked if you cash out now</div>
+        <div class="big" id="ride-gain">+$0</div>
+        <div class="gain" id="ride-sub">Ride 1 · the market opened green</div>
+        <div class="ridebar"><i id="ride-fill"></i></div>
+        <div class="riskline" id="ride-risk">Ride again risk: <b>0%</b> chance of a Correction</div>
+      </div>
+      <div class="twobtn">
+        <button class="bcash" id="btn-cash">💰 Cash Out</button>
+        <button class="bride" id="btn-ride">🎢 Ride Again</button>
+      </div>
+      <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px">Cashing out locks your gains. Each ride grows them — and the Correction risk.</div>
+    </div>
+
+    <!-- result -->
+    <style>
+      .pnl{font-size:40px;font-weight:900;margin:6px 0}
+      .pnl.up{color:var(--good)} .pnl.down{color:var(--bad)}
+      .bonuses{background:var(--navy-2);border-radius:12px;padding:12px;margin-top:6px}
+      .bonuses .b{display:flex;justify-content:space-between;font-size:13px;padding:5px 0}
+      .bonuses .b b{color:var(--gold)}
+      .bonuses .b.miss{color:var(--muted)}
+      .coach{display:flex;gap:10px;background:rgba(22,119,255,.1);border:1px solid rgba(22,119,255,.3);border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.5}
+      .coach .ava{flex:0 0 auto;width:30px;height:30px;border-radius:8px;background:var(--blue);display:grid;place-items:center;font-size:16px}
+    </style>
+    <div id="screen-result" class="panel hidden">
+      <h3 id="res-title" style="font-size:20px;margin:0 0 4px;font-weight:900">Run results</h3>
+      <div class="pnl" id="res-pnl">+$0</div>
+      <div class="finalline" id="res-sub" style="text-align:left;margin:0 0 8px"></div>
+      <div class="bonuses" id="res-bonuses"></div>
+      <div class="coach"><div class="ava">🦉</div><div id="res-coach">Nice.</div></div>
+      <button class="cta" id="btn-next">Next Run →</button>
+    </div>
+
+    <style>.badge{width:84px;height:84px;margin:4px auto 10px;border-radius:22px;display:grid;place-items:center;font-size:42px;background:linear-gradient(145deg,var(--gold),#e0a92e);box-shadow:0 10px 26px rgba(255,207,77,.35)}</style>
+    <div id="screen-season" class="panel hidden" style="text-align:center">
+      <span class="tag" id="season-tag">BULL RUN COMPLETE</span>
+      <div class="badge" id="season-badge">🏅</div>
+      <h2 id="season-grade" style="margin:0 0 2px">Smart Investor</h2>
+      <div class="finalline" id="season-sub"></div>
+      <div class="coach" style="text-align:left;margin-top:16px"><div class="ava">🦉</div><div id="season-coach"></div></div>
+      <button class="cta" id="btn-view-board">See the Leaderboard →</button>
+      <button class="cta" id="btn-again" style="background:var(--navy-3);box-shadow:none;margin-top:10px">Play Again</button>
+    </div>
+
+    <div id="screen-standings" class="panel hidden" style="text-align:center">
+      <span class="tag" id="stand-tag">FINAL STANDINGS</span>
+      <div class="badge" id="stand-badge">🏆</div>
+      <h2 id="stand-winner" style="margin:0 0 2px">Winner!</h2>
+      <div class="finalline" id="stand-sub"></div>
+      <div id="stand-list" style="text-align:left;margin-top:16px"></div>
+      <div class="coach" style="text-align:left;margin-top:14px"><div class="ava">🦉</div><div id="stand-coach"></div></div>
+      <button class="cta" id="btn-stand-again">Play Again</button>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <style>
+    .lbrow{display:flex;align-items:center;gap:11px;padding:11px;border-radius:12px;margin-bottom:8px;background:var(--navy-2);border:1px solid transparent}
+    .lbrow.win{border-color:var(--gold);background:rgba(255,207,77,.12)}
+    .lbrow.you{border-color:var(--blue);background:rgba(22,119,255,.12)}
+    .lbrow .pos{width:26px;height:26px;border-radius:8px;background:var(--navy-3);display:grid;place-items:center;font-weight:800;font-size:13px;flex:0 0 auto}
+    .lbrow .who{flex:1;font-weight:700;font-size:14px}
+    .lbrow .who small{display:block;color:var(--muted);font-weight:600;font-size:11px}
+    .lbrow .sc{font-weight:900;color:var(--gold);font-size:16px}
+  </style>
+  <section id="tab-leaderboard" class="tabpane hidden">
+    <div class="panel">
+      <span class="tag">LATEST RUN</span>
+      <h2 style="font-size:19px">Leaderboard</h2>
+      <p style="color:var(--muted);font-size:13px;margin:.2em 0 2px">Ranked by <b style="color:var(--gold)">Smart Score</b> — skill and discipline, not luck.</p>
+      <div id="leaderboard" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <style>.term{background:var(--navy-2);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px}.term h4{margin:0 0 4px;font-size:15px;color:var(--gold)}.term p{margin:0;font-size:13px;color:var(--ink);line-height:1.5}</style>
+  <section id="tab-learn" class="tabpane hidden">
+    <div class="panel">
+      <span class="tag">LEARNING LAYER</span>
+      <h2 style="font-size:19px">How to win the Bull Run</h2>
+      <div class="term"><h4>Read the News</h4><p>Each run opens with headlines. <b>Good news heats a sector up</b> — it climbs faster but crashes hardest in a Correction; <b>bad news cools a sector down</b> — slower but steadier. Match each headline to its sector, then follow the money.</p></div>
+      <div class="term"><h4>Diversify across sectors</h4><p>Spread across 3+ sectors with none over half your money. If a Correction hits, a spread portfolio barely feels it.</p></div>
+      <div class="term"><h4>Don't overload hot</h4><p>Keeping hot sectors under 40% of your money means a crash can't wipe you — and it scores points.</p></div>
+      <div class="term"><h4>Cash out in time</h4><p>Greed is the enemy. One more ride always tempts you, but the smart player banks gains before the Correction.</p></div>
+    </div>
+  </section>
+
+  <p style="text-align:center;color:#56708c;font-size:11px;margin-top:22px;line-height:1.5">
+    <b style="color:#7d96b3">Educational simulation — not investment advice. No real money.</b><br>
+    Sectors are real; company names are illustrative (the live product pulls real industry leaders from the ECFIP snapshot). ECF Intelligence Platform
+  </p>
+</div>
+
+<canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;z-index:50" class="hidden"></canvas>
+
+<script>
+/* ---------- sectors (real) + illustrative leaders ---------- */
+const SECTORS=[
+  {nm:"Technology",  ld:"Silicon Apex"},
+  {nm:"Energy",      ld:"Helios Power"},
+  {nm:"Healthcare",  ld:"Vital Labs"},
+  {nm:"Financials",  ld:"Meridian Bank"},
+  {nm:"Consumer",    ld:"Hearth & Home"},
+  {nm:"Industrials", ld:"Forge Works"},
+];
+const NEWS={
+  0:{bull:["🤖 New AI chip breakthrough sends tech soaring","📱 Record device launch — tech demand jumps"],bear:["💻 Regulators open a Big Tech probe — shares slide","🔌 A chip glut drags tech lower"]},
+  1:{bull:["🛢️ OPEC surprises with an output cut — oil jumps 6%","🥶 A deep cold snap spikes energy demand"],bear:["🛢️ Oil slumps on a supply glut","🌤️ Mild weather saps energy demand"]},
+  2:{bull:["💊 A new drug wins approval — biotech rallies","🏥 Blowout earnings lift healthcare"],bear:["💉 A key drug trial fails — biotech slides","🏥 Price-cap talks weigh on healthcare"]},
+  3:{bull:["🏦 The Fed signals rate cuts — banks rally","💳 Lending surges — bank profits climb"],bear:["🏦 Loan defaults tick up — banks slip","📉 Rate jitters drag financials"]},
+  4:{bull:["🛍️ Holiday sales smash records — retailers jump","🍔 Strong spending lifts consumer brands"],bear:["🛒 Shoppers pull back — retail sinks","💸 Inflation bites consumer spending"]},
+  5:{bull:["🏗️ A big infrastructure bill passes — industrials surge","✈️ Record orders lift manufacturers"],bear:["🏭 Factory orders drop — industrials fall","🚚 Supply snags hit industrials"]},
+};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const HEAT={hot:{rate:.14,lbl:"🔥 HOT"},warm:{rate:.09,lbl:"☀️ WARM"},cold:{rate:.05,lbl:"❄️ COLD"}};
+const STEP=100, START_CASH=1000;
+let ROUNDS=10;
+const ROUND_OPTS=[5,10,15,20];
+const COUNT_OPTS=[2,3,4,5,6,8,10,15,20,30];
+const MAX=30, MAX_RIDES=6;
+
+let S, MATCH=null, lastBoard=null, rosterMode="versus";
+function reset(){ S={round:1, port:START_CASH, smart:0, name:null, heat:{}, alloc:{}, budget:0, remaining:0, gains:0, rides:0, crashed:false, ended:false}; }
+const $=id=>document.getElementById(id);
+const money=n=>(n<0?"−$":"$")+Math.abs(Math.round(n)).toLocaleString();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const unit=()=> rosterMode==="teams" ? "Team" : "Player";
+
+function showTab(name){
+  document.querySelectorAll(".tabpane").forEach(p=>p.classList.toggle("hidden","tab-"+name!==p.id));
+  document.querySelectorAll(".nav button").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===name));
+  $("scorebar").classList.toggle("hidden", name!=="challenge" || (!$("screen-round").classList.contains("hidden")===false && !$("screen-run").classList.contains("hidden")===false));
+  const active = name==="challenge" && (!$("screen-round").classList.contains("hidden") || !$("screen-run").classList.contains("hidden"));
+  $("scorebar").classList.toggle("hidden", !active);
+  if(name==="leaderboard") renderBoard();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$("btn-go-challenge").onclick=()=>showTab("challenge");
+
+function renderRoundsPick(){
+  const r=$("rounds-row");
+  r.innerHTML=ROUND_OPTS.map(n=>`<button data-r="${n}" style="flex:1;min-width:58px;padding:10px;border-radius:10px;font-weight:800;font-size:15px;border:1px solid var(--line);background:${n===ROUNDS?'var(--blue)':'var(--navy-3)'};color:#fff">${n}</button>`).join("");
+  r.querySelectorAll("button").forEach(b=>b.onclick=()=>{ROUNDS=+b.dataset.r;renderRoundsPick();});
+}
+
+function showScreen(id){["start","pass","round","run","result","season","standings"].forEach(s=>$("screen-"+s).classList.toggle("hidden",s!==id));
+  $("scorebar").classList.toggle("hidden", !(id==="round"||id==="run"));}
+function syncBar(){ $("s-port").textContent=money(S.port); $("s-smart").textContent=Math.round(S.smart); $("s-round").textContent=S.round+"/"+ROUNDS;
+  $("s-who-k").textContent = S.name ? (S.name.length>10?S.name.slice(0,10)+"…":S.name) : "Portfolio"; }
+
+/* ---------- allocate phase ---------- */
+function buildRound(){
+  S.alloc={}; S.gains=0; S.rides=0; S.crashed=false; S.ended=false;
+  S.budget=Math.max(300, Math.round(S.port/STEP)*STEP); S.remaining=S.budget;
+  // assign heat: ~2 hot, 2 warm, 2 cold shuffled
+  const kinds=["hot","hot","warm","warm","cold","cold"].sort(()=>Math.random()-.5);
+  S.heat={}; SECTORS.forEach((s,i)=>S.heat[i]=kinds[i]);
+  // Today's News drives the heat — students read the headlines, then follow the money
+  const heads=[];
+  SECTORS.forEach((s,i)=>{
+    if(S.heat[i]==="hot") heads.push({t:pick(NEWS[i].bull), nm:s.nm, k:"hot", ico:"🔥"});
+    else if(S.heat[i]==="cold") heads.push({t:pick(NEWS[i].bear), nm:s.nm, k:"cold", ico:"❄️"});
+  });
+  heads.sort(()=>Math.random()-.5);
+  $("snapshot").innerHTML =
+    "<div class='newshdr'>📰 <b>Today's News</b> <span>— read it, then follow the money</span></div>"+
+    heads.map(h=>`<div class='nrow'><span class='nt'>${h.t}</span><span class='ntag ${h.k}'>${esc(h.nm)} ${h.ico}</span></div>`).join("")+
+    "<div class='newstip'>Good news heats a sector up 🔥 (climbs fast, but crashes hardest); bad news cools it ❄️. Spread out and don't overload hot.</div>";
+  $("round-title").innerHTML = (MATCH? "<span style='color:var(--good)'>"+esc(S.name)+"</span> · ":"")+"Run "+S.round+" of "+ROUNDS;
+  $("remaining").textContent=S.remaining;
+  renderSectors(); updateRun();
+  showScreen("round"); syncBar();
+}
+function renderSectors(){
+  $("sectors").innerHTML=SECTORS.map((s,i)=>{
+    const h=S.heat[i];
+    return `<div class="sec"><div class="top">
+        <div><div class="nm">${s.nm}</div><div class="ld">Leader: ${s.ld}</div></div>
+        <span class="heat ${h}">${HEAT[h].lbl}</span></div>
+      <div class="alloc"><button class="step" data-m="-1" data-i="${i}">−</button>
+        <div class="amt">$<span id="a-${i}">0</span></div>
+        <button class="step" data-m="1" data-i="${i}">+</button></div>
+      <div class="bar"><i id="w-${i}"></i></div></div>`;
+  }).join("");
+  document.querySelectorAll("#sectors .step").forEach(b=>b.onclick=()=>stepAlloc(+b.dataset.i,+b.dataset.m));
+}
+function stepAlloc(i,m){
+  const cur=S.alloc[i]||0;
+  if(m>0){ if(S.remaining<STEP) return; S.alloc[i]=cur+STEP; S.remaining-=STEP; }
+  else { if(cur<=0) return; S.alloc[i]=cur-STEP; S.remaining+=STEP; }
+  $("a-"+i).textContent=(S.alloc[i]||0);
+  $("w-"+i).style.width=((S.alloc[i]||0)/S.budget*100)+"%";
+  $("remaining").textContent=S.remaining; updateRun();
+}
+function updateRun(){
+  const b=$("btn-run");
+  if(S.remaining===0){b.disabled=false;b.textContent="▶ Start the Run";}
+  else {b.disabled=true;b.textContent=S.remaining===S.budget?"Place your money to continue":money(S.remaining)+" left to place";}
+}
+
+/* ---------- the ride ---------- */
+function hotWeight(){ let h=0; SECTORS.forEach((s,i)=>{if(S.heat[i]==="hot")h+=(S.alloc[i]||0);}); return h/S.budget; }
+function usedCount(){ return Object.values(S.alloc).filter(a=>a>0).length; }
+function maxWeight(){ return Math.max(0,...Object.values(S.alloc))/S.budget; }
+
+function startRun(){
+  S.gains=0; S.rides=0; S.crashed=false;
+  $("run-tag").textContent="THE RUN · Run "+S.round+(MATCH?" · "+S.name:"");
+  doTick(true);
+  showScreen("run");
+}
+function tickGrowth(){
+  let g=0; SECTORS.forEach((s,i)=>{ const a=S.alloc[i]||0; if(a>0){ g+= a*HEAT[S.heat[i]].rate*rnd(.8,1.2); } }); return g;
+}
+function crashChance(){ return Math.min(.55, .10*(S.rides-1)); } /* risk of the NEXT ride */
+function doTick(first){
+  S.rides++;
+  S.gains += tickGrowth();
+  paintRide(first?"The market opened green — gains on the board.":"Up again! Gains are climbing.");
+}
+function paintRide(msg){
+  $("ride-gain").textContent="+"+money(S.gains);
+  $("ride-sub").textContent="Ride "+S.rides+" · "+msg;
+  $("ride-fill").style.width=Math.min(100, S.rides/MAX_RIDES*100)+"%";
+  const nextRisk=Math.round(Math.min(.55,.10*S.rides)*100);
+  if(S.rides>=MAX_RIDES){
+    $("ride-risk").innerHTML="Market closes after this ride — cash out!";
+    $("btn-ride").disabled=true; $("btn-ride").style.opacity=".5";
+  } else {
+    $("ride-risk").innerHTML="Ride again risk: <b>"+nextRisk+"%</b> chance of a Correction";
+    $("btn-ride").disabled=false; $("btn-ride").style.opacity="1";
+  }
+}
+function rideAgain(){
+  if(S.rides>=MAX_RIDES) return;
+  const p=Math.min(.55,.10*S.rides); /* risk for this new ride */
+  if(Math.random()<p){
+    S.crashed=true;
+    const lossFrac=0.6+0.3*hotWeight();   /* hot-heavy loses more */
+    const lost=S.gains*lossFrac; S.gains-=lost;
+    endRun("🐻 CORRECTION! "+ (hotWeight()>.4?"Your hot-heavy bets fell hard — ":"You were spread out, so it stung less — ") +"you lost "+money(lost)+" of your gains.");
+  } else {
+    doTick(false);
+  }
+}
+function cashOut(){ endRun("💰 You cashed out and locked your gains. Smart timing."); }
+
+function endRun(note){
+  S.port += S.gains;
+  // smart score
+  const bonuses=[]; let pts=0;
+  if(usedCount()>=3 && maxWeight()<=0.5){bonuses.push(["Diversified (3+ sectors, none over 50%)",50,true]);pts+=50;}
+  else if(usedCount()>=2 && maxWeight()<=0.7){bonuses.push(["Spread your bets (2+ sectors)",20,true]);pts+=20;}
+  else bonuses.push(["Too concentrated — spread out for +50",0,false]);
+  if(hotWeight()<=0.4){bonuses.push(["Risk discipline (≤40% in hot sectors)",30,true]);pts+=30;}
+  else bonuses.push(["Overloaded hot sectors — trim for +30",0,false]);
+  if(!S.crashed && S.gains>0){bonuses.push(["Cashed out in profit (good timing)",20,true]);pts+=20;}
+  else bonuses.push(["Rode into a Correction — cash out sooner for +20",0,false]);
+  const roundSmart=100+pts; S.smart+=roundSmart;
+  renderRunResult(note,bonuses,roundSmart);
+}
+function renderRunResult(note,bonuses,roundSmart){
+  const up=S.gains>=0;
+  $("res-title").innerHTML=(MATCH?esc(S.name)+" · ":"")+"Run "+S.round+" results";
+  $("res-pnl").textContent=(up?"+":"−")+money(Math.abs(S.gains)).replace("−","");
+  $("res-pnl").className="pnl "+(up?"up":"down");
+  $("res-sub").textContent=note+"  You rode "+S.rides+" time"+(S.rides===1?"":"s")+". Portfolio now "+money(S.port)+".";
+  $("res-bonuses").innerHTML=`<div class="b"><span>Run base</span><b>+100</b></div>`+
+    bonuses.map(b=>`<div class="b ${b[2]?'':'miss'}"><span>${b[2]?'✓':'·'} ${b[0]}</span><b>${b[1]?'+'+b[1]:''}</b></div>`).join("")+
+    `<div class="b" style="border-top:1px solid var(--line);margin-top:4px;padding-top:8px"><span><b style="color:#fff">Smart Score this run</b></span><b>+${roundSmart}</b></div>`;
+  const won=bonuses.filter(b=>b[2]).length;
+  $("res-coach").innerHTML = S.crashed
+    ? "The Correction got you — but see how being spread out and light on hot sectors softens the blow? That's the lesson."
+    : (won>=3 ? "Beautiful. Diversified, disciplined, and you banked it in time. That's how you win the Bull Run."
+             : "You banked gains — now grab the missed bonuses: spread across more sectors and keep hot under 40%.");
+  if(!S.crashed && won>=2) burst();
+  $("btn-next").textContent = S.round>=ROUNDS ? (MATCH? "Finish "+S.name+"'s game →":"Finish the Bull Run →") : "Next Run →";
+  showScreen("result");
+}
+function nextRound(){ if(S.round>=ROUNDS){ finishPlayer(); return; } S.round++; buildRound(); }
+
+/* ---------- modes ---------- */
+function startSolo(){ MATCH=null; reset(); buildRound(); }
+function endSolo(){
+  const bots=[
+    {who:"Steady Sam", tagline:"spreads out, cashes early", smart:Math.max(0,Math.round(ROUNDS*128+rnd(-40,40)))},
+    {who:"Index Iris", tagline:"even across sectors", smart:Math.max(0,Math.round(ROUNDS*114+rnd(-40,40)))},
+    {who:"YOLO Yuki", tagline:"all-in hot, never cashes", smart:Math.max(0,Math.round(ROUNDS*84+rnd(-60,60)))},
+  ];
+  const board=[...bots,{who:"You",tagline:"this run",smart:Math.round(S.smart),you:true}].sort((a,b)=>b.smart-a.smart);
+  const myPos=board.findIndex(b=>b.you)+1; lastBoard=board;
+  const pct=S.smart/(ROUNDS*200); let grade,badge,tag;
+  if(pct>=.85){grade="Master Strategist";badge="🏆";tag="ELITE";}
+  else if(pct>=.68){grade="Smart Investor";badge="🥇";tag="GREAT RUN";}
+  else if(pct>=.5){grade="Rising Trader";badge="🥈";tag="SOLID";}
+  else {grade="Rookie";badge="🎯";tag="KEEP PRACTICING";}
+  $("season-tag").textContent=tag;$("season-badge").textContent=badge;$("season-grade").textContent=grade;
+  $("season-sub").innerHTML="Smart Score <b style='color:var(--gold)'>"+Math.round(S.smart)+"</b> · Portfolio "+money(S.port)+" · Finished <b>#"+myPos+"</b>";
+  $("season-coach").innerHTML= myPos===1 ? "🥇 You beat the bots — including YOLO Yuki, who kept riding into Corrections. Discipline wins the Bull Run."
+    : "YOLO Yuki never cashes out and gets wrecked by Corrections. Spread out, trim hot, and bank in time to climb.";
+  if(myPos===1) burst(true);
+  showScreen("season");
+}
+function startMatch(mode,names){ MATCH={mode,entrants:names,idx:0,results:[]}; rosterMode=mode; showPass(); }
+function showPass(){
+  const name=MATCH.entrants[MATCH.idx];
+  $("pass-tag").textContent = rosterMode==="teams"?"PASS TO THE NEXT TEAM":"PASS THE DEVICE";
+  $("pass-name").textContent = name+(rosterMode==="teams"?" — your turn":"'s turn");
+  $("pass-sub").textContent = "Play your full "+ROUNDS+" runs — no peeking, everyone else!";
+  $("pass-progress").textContent = unit()+" "+(MATCH.idx+1)+" of "+MATCH.entrants.length;
+  $("btn-pass-go").textContent = "Start "+name+"'s game →";
+  showScreen("pass");
+}
+function startPlayer(){ reset(); S.name=MATCH.entrants[MATCH.idx]; buildRound(); }
+function finishPlayer(){
+  if(MATCH){
+    MATCH.results.push({name:S.name,smart:Math.round(S.smart),port:S.port}); MATCH.idx++;
+    if(MATCH.idx<MATCH.entrants.length) showPass(); else showStandings();
+  } else endSolo();
+}
+function showStandings(){
+  const board=[...MATCH.results].sort((a,b)=>b.smart-a.smart); const win=board[0];
+  lastBoard=board.map((b,i)=>({who:b.name,tagline:"Portfolio "+money(b.port),smart:b.smart,win:i===0}));
+  $("stand-tag").textContent=rosterMode==="teams"?"FINAL TEAM STANDINGS":"FINAL STANDINGS";
+  $("stand-winner").innerHTML=esc(win.name)+" wins! 🎉";
+  $("stand-sub").innerHTML="Top Smart Score <b style='color:var(--gold)'>"+win.smart+"</b> over "+ROUNDS+" runs";
+  $("stand-list").innerHTML=board.map((b,i)=>`<div class="lbrow ${i===0?'win':''}"><div class="pos">${i+1}</div>
+      <div class="who">${esc(b.name)}<small>Portfolio ${money(b.port)}</small></div><div class="sc">${b.smart}</div></div>`).join("");
+  const spread=board.length>1?(board[0].smart-board[board.length-1].smart):0;
+  $("stand-coach").innerHTML="Everyone played the same "+ROUNDS+" runs, so this is skill, not luck. "+
+    (spread>80?"The gap came from reading the Snapshot, diversifying, and cashing out in time.":"Close one! Next time, trim the hot sectors and bank gains a ride earlier.");
+  burst(true); showScreen("standings");
+}
+function renderBoard(){
+  const board=lastBoard||[{who:"Steady Sam",tagline:"spreads out",smart:640},{who:"Index Iris",tagline:"even",smart:560},{who:"YOLO Yuki",tagline:"all-in hot",smart:430}];
+  $("leaderboard").innerHTML=board.map((b,i)=>`<div class="lbrow ${b.win?'win':''} ${b.you?'you':''}"><div class="pos">${i+1}</div>
+      <div class="who">${esc(b.who)}<small>${esc(b.tagline)}</small></div><div class="sc">${b.smart}</div></div>`).join("")+
+    (lastBoard?"":`<p style="color:var(--muted);font-size:12px;text-align:center;margin-top:10px">Finish a game to rank here.</p>`);
+}
+
+/* ---------- confetti ---------- */
+let cfx;
+function burst(big){
+  const c=$("confetti");c.classList.remove("hidden");const ctx=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const cols=["#1677FF","#ffcf4d","#19c37d","#4d9bff","#fff"];
+  let parts=Array.from({length:big?160:80},()=>({x:innerWidth/2+rnd(-60,60),y:innerHeight*0.35,vx:rnd(-6,6),vy:rnd(-11,-3),r:rnd(3,7),c:cols[Math.floor(Math.random()*cols.length)],a:1,rot:rnd(0,6)}));
+  cancelAnimationFrame(cfx);let t=0;
+  (function run(){ctx.clearRect(0,0,c.width,c.height);t++;
+    parts.forEach(p=>{p.vy+=.3;p.x+=p.vx;p.y+=p.vy;p.rot+=.2;p.a-=.012;ctx.save();ctx.globalAlpha=Math.max(0,p.a);ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);ctx.restore();});
+    if(t<120)cfx=requestAnimationFrame(run);else c.classList.add("hidden");})();
+}
+
+/* ---------- roster ---------- */
+let rosterCount=3, rosterNames=["","",""];
+function syncNames(){ rosterNames=Array.from({length:rosterCount},(_,i)=>{const el=$("pn-"+i);return el?el.value:(rosterNames[i]||"");}); }
+function openRoster(mode){
+  rosterMode=mode; $("roster-setup").classList.remove("hidden");
+  $("roster-title").textContent=mode==="teams"?"Add teams":"Add players";
+  $("roster-countlabel").textContent=mode==="teams"?"How many teams?":"How many players?";
+  $("roster-hint").textContent=mode==="teams"
+    ?"Each team plays a full game; then you'll see which team won. A team can be your whole class vs another school. Leave blank to auto-name."
+    :"Each player plays their own full game; then you'll see who won. Leave a name blank to auto-name.";
+  renderRoster(); $("roster-setup").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function renderRoster(){
+  const cr=$("count-row");
+  cr.innerHTML=COUNT_OPTS.map(n=>`<button data-n="${n}" style="flex:0 0 auto;min-width:46px;padding:9px 12px;border-radius:10px;font-weight:800;font-size:15px;border:1px solid var(--line);background:${n===rosterCount?'var(--blue)':'var(--navy-3)'};color:#fff">${n}</button>`).join("");
+  cr.querySelectorAll("button").forEach(b=>b.onclick=()=>{syncNames();rosterCount=Math.min(MAX,+b.dataset.n);renderRoster();});
+  const lbl=rosterMode==="teams"?"Team":"Player";
+  $("name-rows").innerHTML=Array.from({length:rosterCount},(_,i)=>`<input id="pn-${i}" maxlength="16" placeholder="${lbl} ${i+1}" value="${esc(rosterNames[i]||'')}" style="width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--navy-2);color:#fff;font-family:inherit;font-size:14px;font-weight:600">`).join("");
+}
+
+/* ---------- wire ---------- */
+$("btn-solo").onclick=()=>{$("roster-setup").classList.add("hidden");startSolo();};
+$("btn-versus").onclick=()=>openRoster("versus");
+$("btn-teams").onclick=()=>openRoster("teams");
+$("btn-roster-start").onclick=()=>{ syncNames(); const lbl=rosterMode==="teams"?"Team":"Player";
+  const names=rosterNames.slice(0,rosterCount).map((n,i)=>(n||"").trim()||(lbl+" "+(i+1))); startMatch(rosterMode,names); };
+$("btn-pass-go").onclick=()=>startPlayer();
+$("btn-run").onclick=()=>startRun();
+$("btn-cash").onclick=()=>cashOut();
+$("btn-ride").onclick=()=>rideAgain();
+$("btn-next").onclick=()=>nextRound();
+$("btn-view-board").onclick=()=>showTab("leaderboard");
+$("btn-again").onclick=()=>{MATCH=null;showScreen("start");$("roster-setup").classList.add("hidden");};
+$("btn-stand-again").onclick=()=>{MATCH=null;showScreen("start");$("roster-setup").classList.add("hidden");};
+reset(); renderRoundsPick(); showScreen("start"); showTab("overview");
+</script>
+</body>
+</html>
