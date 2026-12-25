@@ -62,6 +62,19 @@ footer{background:var(--navy-1);border-top:1px solid var(--line);padding:48px 0 
 .tier-pop{border:2px solid var(--gold);position:relative}
 .shot{margin:0}.shot img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block;border:1px solid var(--line);border-radius:16px;background:var(--navy-1)}.shot figcaption{color:var(--muted);font-size:13.5px;margin-top:10px}.tier-shot{margin:16px 0 4px}.tier-shot img{aspect-ratio:16/10}
 .pop-tag{position:absolute;top:-14px;left:22px;background:var(--gold);color:#01377D;font-weight:800;font-size:11px;letter-spacing:.08em;border-radius:999px;padding:5px 13px}
+.pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+@media(max-width:900px){.pillar-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.pillar-grid{grid-template-columns:1fr}}
+.pillar-box{background:var(--navy-2);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.pillar-box.soon{background:var(--navy-1);border-style:dashed}
+.pillar-name{font-family:'Playfair Display',Georgia,serif;font-size:27px;color:var(--gold);line-height:1.15}
+.pillar-box.soon .pillar-name{color:var(--muted)}
+.pillar-count{font-weight:700}.pillar-count b{color:var(--gold)}
+.pillar-bands{color:var(--muted);font-size:13.5px;line-height:1.6}.pillar-bands b{color:var(--ink)}
+.pillar-topics{font-size:14px;line-height:1.65}
+.pillar-note{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.55}
+.pillar-badge{align-self:flex-start;background:var(--blue);color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;padding:4px 10px;border-radius:999px}
+.pillar-badge.gold{background:var(--gold);color:var(--navy)}
 </style></head><body>
 <nav><div class="nav-in">
 <a class="logo" href="/" aria-label="ECF Intelligence Platform home"><img src="/logo.svg" alt="Ernest Capital Flow — Intelligence Platform"></a>
@@ -85,6 +98,56 @@ footer{background:var(--navy-1);border-top:1px solid var(--line);padding:48px 0 
 <div class="card" style="margin-top:22px"><div class="cat">Privacy</div><p style="margin:8px 0 0">No student accounts. We never collect student names, emails, or personal data. Classes join with a teacher code and a team name only. Sponsor reporting is aggregate only.</p></div>
 <div class="grid2" style="margin-top:34px"><figure class="shot "><img src="/img/ecf-learn-quiz.svg" alt="ECF Learn lesson catalog and quizzes sample screen" loading="lazy" width="900" height="675"><figcaption>ECF Learn — video lessons and quizzes. No student accounts; classes join with a teacher code and team name only. SAMPLE DATA — sample screen.</figcaption></figure><figure class="shot "><img src="/img/bull-run.svg" alt="Market Labs Bull Run game sample screen" loading="lazy" width="900" height="675"><figcaption>Market Labs Bull Run (K–8) — paper money simulation. SAMPLE DATA — sample screen.</figcaption></figure></div>
 </div></section>
+
+<section><div class="wrap">
+<div class="eyebrow">ECF Learn · The Curriculum</div>
+<h2>Six pillars. <span class="azure">One way money actually works.</span></h2>
+<p class="muted" style="max-width:760px">26 lessons banked · 130 quiz questions · K–8 and grades 9–12. Four pillars live today; two in production to complete the 39-lesson map.</p>
+<div class="pillar-grid">
+  <div class="pillar-box">
+    <div class="cat">Pillar 01 · Live</div><div class="pillar-name">Saving</div>
+    <div class="pillar-count"><b>2 lessons</b> · 10 quiz questions</div>
+    <div class="pillar-bands"><b>K–8:</b> 1 lesson &nbsp;·&nbsp; <b>Grades 9–12:</b> 1 lesson</div>
+    <div class="pillar-topics">Saving — first part set aside, goals, and paying yourself first, at each level.</div>
+    <div class="pillar-note">Video lesson + 5-question quiz per lesson. Team name only, no student accounts.</div>
+  </div>
+  <div class="pillar-box">
+    <div class="cat">Pillar 02 · Live</div><div class="pillar-name">Spending</div>
+    <div class="pillar-count"><b>2 lessons</b> · 10 quiz questions</div>
+    <div class="pillar-bands"><b>K–8:</b> 1 lesson &nbsp;·&nbsp; <b>Grades 9–12:</b> 1 lesson</div>
+    <div class="pillar-topics">Budgeting — a plan for every dollar before the month starts, at each level.</div>
+    <div class="pillar-note">Video lesson + 5-question quiz per lesson. Family-tangible spending choices.</div>
+  </div>
+  <div class="pillar-box">
+    <div class="cat">Pillar 03 · Live</div><div class="pillar-name">Managing Credit</div>
+    <div class="pillar-count"><b>2 lessons</b> · 10 quiz questions</div>
+    <div class="pillar-bands"><b>K–8:</b> 1 lesson &nbsp;·&nbsp; <b>Grades 9–12:</b> 1 lesson</div>
+    <div class="pillar-topics">Credit — credit as a promise, scores, and borrowing with a plan, at each level.</div>
+    <div class="pillar-note">Video lesson + 5-question quiz per lesson. Core Delaware § 4152 high-school topic.</div>
+  </div>
+  <div class="pillar-box">
+    <div class="cat">Pillar 04 · Live</div><div class="pillar-name">Investing</div>
+    <div class="pillar-count"><b>20 lessons</b> · 100 quiz questions</div>
+    <div class="pillar-bands"><b>K–8:</b> 10 lessons &nbsp;·&nbsp; <b>Grades 9–12:</b> 10 lessons</div>
+    <div class="pillar-topics">Investing · Compounding · Rule of 72 · ETFs · IRAs · Retirement Accounts · Stocks · Buying Stocks · Options · Buying Options — each at both levels.</div>
+    <div class="pillar-note"><span class="pillar-badge gold">SAMPLE LESSONS LIVE</span><br><br>Watch the Compounding + Investing sample lessons on this page, then quiz. Educational only — not investment advice.</div>
+  </div>
+  <div class="pillar-box soon">
+    <div class="cat">Pillar 05</div><div class="pillar-name">Earning</div>
+    <span class="pillar-badge">IN PRODUCTION</span>
+    <div class="pillar-topics">The earning pillar of the 39-lesson map — lessons in production, added when approved.</div>
+    <div class="pillar-note">Part of the 13 lessons remaining. No lessons claimed until banked and approved.</div>
+  </div>
+  <div class="pillar-box soon">
+    <div class="cat">Pillar 06</div><div class="pillar-name">Risk &amp; Insurance</div>
+    <span class="pillar-badge">IN PRODUCTION</span>
+    <div class="pillar-topics">The risk &amp; insurance pillar of the 39-lesson map — lessons in production, added when approved.</div>
+    <div class="pillar-note">Part of the 13 lessons remaining. No lessons claimed until banked and approved.</div>
+  </div>
+</div>
+<p class="fine" style="margin-top:28px">Counts true per band from the Dec 25, 2026 lesson list: 13 K–8 + 13 grades 9–12 = 26 banked, 130 questions (5 per lesson). Grades 9–12 ETFs → Buying Options videos are final approved; their quizzes are review drafts, never claimed approved. Delaware 14 Del. C. § 4152 financial-literacy half-credit (high school); elementary = enrichment. No student accounts — teacher code + team name only.</p>
+</div></section>
+
 
 <section><div class="wrap">
 <div class="eyebrow">Sample Lesson</div><h2>See a lesson.</h2>
