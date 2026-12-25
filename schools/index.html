@@ -62,9 +62,9 @@ footer{background:var(--navy-1);border-top:1px solid var(--line);padding:48px 0 
 .tier-pop{border:2px solid var(--gold);position:relative}
 .shot{margin:0}.shot img{width:100%;max-width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block;border:1px solid var(--line);border-radius:16px;background:var(--navy-1)}.shot figcaption{color:var(--muted);font-size:13.5px;margin-top:10px}.tier-shot{margin:16px 0 4px}.tier-shot img{aspect-ratio:auto;object-fit:contain;height:auto;max-width:100%}
 .pop-tag{position:absolute;top:-14px;left:22px;background:var(--gold);color:#01377D;font-weight:800;font-size:11px;letter-spacing:.08em;border-radius:999px;padding:5px 13px}
-.pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
-@media(max-width:900px){.pillar-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.pillar-grid{grid-template-columns:1fr}}
+.pillar-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:30px}.pillar-box{grid-column:span 2}.pillar-box.wide{grid-column:span 3}
+@media(max-width:900px){.pillar-grid{grid-template-columns:repeat(2,1fr)}.pillar-box,.pillar-box.wide{grid-column:span 1}}
+@media(max-width:600px){.pillar-grid{grid-template-columns:1fr}.pillar-box,.pillar-box.wide{grid-column:span 1}}
 .pillar-box{background:var(--navy-2);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
 .pillar-box.soon{background:var(--navy-1);border-style:dashed}
 .pillar-name{font-family:'Playfair Display',Georgia,serif;font-size:27px;color:var(--gold);line-height:1.15}
@@ -111,8 +111,8 @@ nav{height:auto}
 
 <section><div class="wrap">
 <div class="eyebrow">ECF Learn · The Curriculum</div>
-<h2>Six pillars. <span class="azure">One way money actually works.</span></h2>
-<p class="muted" style="max-width:760px">26 lessons banked · 130 quiz questions · K–8 and grades 9–12. Four pillars live today; two in production to complete the 39-lesson map.</p>
+<h2>Seven boxes. <span class="azure">Investing, split in two.</span></h2>
+<p class="muted" style="max-width:760px">26 lessons banked · 130 quiz questions · K–8 and grades 9–12. Five boxes live today; two pillars in production to complete the 39-lesson map. Same lessons, same counts — Investing split so no box carries 20 lessons alone.</p>
 <div class="pillar-grid">
   <div class="pillar-box">
     <div class="cat">Pillar 01 · Live</div><div class="pillar-name">Saving</div>
@@ -135,20 +135,27 @@ nav{height:auto}
     <div class="pillar-topics">Credit — credit as a promise, scores, and borrowing with a plan, at each level.</div>
     <div class="pillar-note">Video lesson + 5-question quiz per lesson. Core Delaware § 4152 high-school topic.</div>
   </div>
-  <div class="pillar-box">
-    <div class="cat">Pillar 04 · Live</div><div class="pillar-name">Investing</div>
-    <div class="pillar-count"><b>20 lessons</b> · 100 quiz questions</div>
-    <div class="pillar-bands"><b>K–8:</b> 10 lessons &nbsp;·&nbsp; <b>Grades 9–12:</b> 10 lessons</div>
-    <div class="pillar-topics">Investing · Compounding · Rule of 72 · ETFs · IRAs · Retirement Accounts · Stocks · Buying Stocks · Options · Buying Options — each at both levels.</div>
-    <div class="pillar-note"><span class="pillar-badge gold">SAMPLE LESSONS LIVE</span><br><br>Watch the Compounding + Investing sample lessons on this page, then quiz. Educational only — not investment advice.</div>
+  <div class="pillar-box wide">
+    <div class="cat">Box 04 · Live</div><div class="pillar-name">Investing Basics</div>
+    <div class="pillar-count"><b>8 lessons</b> · 40 quiz questions</div>
+    <div class="pillar-bands"><b>K–8:</b> 4 lessons &nbsp;·&nbsp; <b>Grades 9–12:</b> 4 lessons</div>
+    <div class="pillar-topics">Investing · Compounding · Rule of 72 · ETFs — each at both levels.</div>
+    <div class="pillar-note"><span class="pillar-badge gold">SAMPLE LESSONS LIVE</span><br><br>Watch <a href="/learn/">Compounding + Investing sample lessons on ECF Learn</a>, then quiz. Educational only — not investment advice.</div>
   </div>
-  <div class="pillar-box soon">
+  <div class="pillar-box wide">
+    <div class="cat">Box 05 · Live</div><div class="pillar-name">Markets &amp; Trading</div>
+    <div class="pillar-count"><b>12 lessons</b> · 60 quiz questions</div>
+    <div class="pillar-bands"><b>K–8:</b> 6 lessons &nbsp;·&nbsp; <b>Grades 9–12:</b> 6 lessons</div>
+    <div class="pillar-topics">IRAs · Retirement Accounts · Stocks · Buying Stocks · Options · Buying Options — each at both levels.</div>
+    <div class="pillar-note">Video lesson + 5-question quiz per lesson. Educational only — not investment advice.</div>
+  </div>
+  <div class="pillar-box soon wide">
     <div class="cat">Pillar 05</div><div class="pillar-name">Earning</div>
     <span class="pillar-badge">IN PRODUCTION</span>
     <div class="pillar-topics">The earning pillar of the 39-lesson map — lessons in production, added when approved.</div>
     <div class="pillar-note">Part of the 13 lessons remaining. No lessons claimed until banked and approved.</div>
   </div>
-  <div class="pillar-box soon">
+  <div class="pillar-box soon wide">
     <div class="cat">Pillar 06</div><div class="pillar-name">Risk &amp; Insurance</div>
     <span class="pillar-badge">IN PRODUCTION</span>
     <div class="pillar-topics">The risk &amp; insurance pillar of the 39-lesson map — lessons in production, added when approved.</div>
