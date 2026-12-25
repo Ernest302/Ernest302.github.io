@@ -7,19 +7,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --blue:#1677FF; --blue-soft:#4d9bff; --navy:#0D1B2A; --navy-2:#13263b; --navy-3:#1b3350;
-    --ink:#eaf2ff; --muted:#9fb3c8; --good:#19c37d; --bad:#ff5c6c; --gold:#ffcf4d; --purple:#7a5cff;
-    --card:#15283f; --line:#24405f; --radius:16px;
+    --blue:#019CD2; --blue-soft:#97E7F5; --navy:#01377D; --navy-2:#073C82; --navy-3:#0A4A9E;
+    --ink:#eaf2ff; --muted:#A9C7E8; --good:#19c37d; --bad:#ff5c6c; --gold:#E8B64A; --purple:#7a5cff;
+    --card:#073C82; --line:#2A5FA0; --radius:16px;
   }
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   *{box-sizing:border-box}
   html,body{margin:0}
-  body{font-family:'Montserrat',system-ui,sans-serif;background:
-      radial-gradient(1200px 600px at 50% -10%, #173253 0%, transparent 60%),
-      linear-gradient(180deg,#0b1726 0%, #0D1B2A 100%);
+  body{font-family:'Inter',system-ui,sans-serif;background:
+      radial-gradient(1200px 600px at 50% -10%, #0A4A9E 0%, transparent 60%),
+      linear-gradient(180deg,#012A5E 0%, #01377D 100%);
     color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%;
     padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);}
   .wrap{max-width:720px;margin:0 auto;padding:16px 16px 48px}
@@ -33,7 +33,7 @@
   <style>
     .brand{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
     .logobox{background:#fff;border-radius:12px;padding:9px 12px;display:grid;place-items:center;
-      box-shadow:0 6px 18px rgba(0,0,0,.35);flex:0 0 auto;font-weight:900;color:#0D1B2A;font-size:18px;letter-spacing:.5px}
+      box-shadow:0 6px 18px rgba(0,0,0,.35);flex:0 0 auto;font-weight:900;color:#01377D;font-size:18px;letter-spacing:.5px}
     .brand h1{font-size:20px;margin:0;letter-spacing:.2px;font-weight:800}
     .brand small{display:block;color:var(--muted);font-weight:600;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase}
   </style>
@@ -91,7 +91,7 @@
       <div class="lesson"><div class="dot">🎢</div><div><b>Push your luck.</b> Every extra ride grows your gains — and the chance a 🐻 Correction wipes them.</div></div>
       <div class="lesson"><div class="dot">🧠</div><div><b>Smart Score beats luck.</b> Diversify, don't over-load hot sectors, and cash out in time.</div></div>
       <div class="lesson"><div class="dot">🏁</div><div><b>Solo, Versus, or Teams</b> — everyone plays a full game, then standings show who won.</div></div>
-      <button class="cta" id="btn-go-challenge" style="background:linear-gradient(145deg,var(--gold),#e0a92e);color:#0D1B2A">Start the Bull Run →</button>
+      <button class="cta" id="btn-go-challenge" style="background:linear-gradient(145deg,var(--gold),#E8B64A);color:#01377D">Start the Bull Run →</button>
     </div>
   </section>
 
@@ -152,8 +152,8 @@
       .step:active{background:var(--blue)}
       .bar{height:6px;border-radius:4px;background:var(--navy-3);margin-top:9px;overflow:hidden}
       .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-soft));width:0%}
-      .run{width:100%;margin-top:4px;border:0;border-radius:13px;padding:15px;font-size:16px;font-weight:800;color:#0D1B2A;
-        background:linear-gradient(145deg,var(--gold),#e0a92e);box-shadow:0 8px 22px rgba(255,207,77,.3)}
+      .run{width:100%;margin-top:4px;border:0;border-radius:13px;padding:15px;font-size:16px;font-weight:800;color:#01377D;
+        background:linear-gradient(145deg,var(--gold),#E8B64A);box-shadow:0 8px 22px rgba(255,207,77,.3)}
       .run:disabled{background:var(--navy-3);box-shadow:none;color:var(--muted)}
       .snap{font-size:12px;color:var(--muted);background:var(--navy-2);border-radius:10px;padding:11px 12px;margin-bottom:12px;line-height:1.5}
       .snap b{color:var(--ink)}
@@ -185,7 +185,7 @@
       .riskline{font-size:12px;color:var(--muted);margin-top:6px}
       .riskline b{color:var(--bad)}
       .twobtn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-      .bcash{border:0;border-radius:13px;padding:16px;font-size:15px;font-weight:800;color:#0D1B2A;background:linear-gradient(145deg,var(--gold),#e0a92e)}
+      .bcash{border:0;border-radius:13px;padding:16px;font-size:15px;font-weight:800;color:#01377D;background:linear-gradient(145deg,var(--gold),#E8B64A)}
       .bride{border:0;border-radius:13px;padding:16px;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(145deg,var(--good),#12a567)}
       .bcash:active,.bride:active{transform:scale(.98)}
     </style>
@@ -225,7 +225,7 @@
       <button class="cta" id="btn-next">Next Run →</button>
     </div>
 
-    <style>.badge{width:84px;height:84px;margin:4px auto 10px;border-radius:22px;display:grid;place-items:center;font-size:42px;background:linear-gradient(145deg,var(--gold),#e0a92e);box-shadow:0 10px 26px rgba(255,207,77,.35)}</style>
+    <style>.badge{width:84px;height:84px;margin:4px auto 10px;border-radius:22px;display:grid;place-items:center;font-size:42px;background:linear-gradient(145deg,var(--gold),#E8B64A);box-shadow:0 10px 26px rgba(255,207,77,.35)}</style>
     <div id="screen-season" class="panel hidden" style="text-align:center">
       <span class="tag" id="season-tag">BULL RUN COMPLETE</span>
       <div class="badge" id="season-badge">🏅</div>
@@ -538,7 +538,7 @@ function renderBoard(){
 let cfx;
 function burst(big){
   const c=$("confetti");c.classList.remove("hidden");const ctx=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
-  const cols=["#1677FF","#ffcf4d","#19c37d","#4d9bff","#fff"];
+  const cols=["#019CD2","#E8B64A","#19c37d","#97E7F5","#fff"];
   let parts=Array.from({length:big?160:80},()=>({x:innerWidth/2+rnd(-60,60),y:innerHeight*0.35,vx:rnd(-6,6),vy:rnd(-11,-3),r:rnd(3,7),c:cols[Math.floor(Math.random()*cols.length)],a:1,rot:rnd(0,6)}));
   cancelAnimationFrame(cfx);let t=0;
   (function run(){ctx.clearRect(0,0,c.width,c.height);t++;
