@@ -24,8 +24,8 @@
   button{font-family:inherit;cursor:pointer}
   input,select{font-family:inherit}
   .brand{display:flex;align-items:center;gap:12px;margin:4px 0 6px;flex-wrap:wrap}
-  .logobox{background:#fff;border-radius:12px;padding:9px 12px;display:grid;place-items:center;
-    box-shadow:0 6px 18px rgba(0,0,0,.35);flex:0 0 auto;font-weight:900;color:#01377D;font-size:18px;letter-spacing:.5px}
+  .logobox{display:block;flex:0 0 auto;width:72px;height:56px;overflow:hidden}
+    .logobox img{height:110px;width:auto;max-width:none;display:block;margin:-27px 0 0 -55px}
   .brand h1{font-family:'Playfair Display',Georgia,serif;font-size:26px;margin:0;letter-spacing:.2px;font-weight:800}
   .brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
   .samplebar{margin:10px 0 14px;background:rgba(232,182,74,.12);border:1px solid var(--gold-deep);color:var(--gold);
@@ -112,7 +112,7 @@
 <div class="wrap">
 
   <div class="brand">
-    <div class="logobox" aria-label="ECF Intelligence Platform">ECF</div>
+    <div class="logobox"><img src="/logo.svg" alt="Ernest Capital Flow — Intelligence Platform"></div>
     <div>
       <h1>Market Labs Pro</h1>
       <small>Paper Trading Desk · Grades 9–12 &amp; Adult</small>

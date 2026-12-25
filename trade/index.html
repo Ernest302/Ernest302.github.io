@@ -15,8 +15,10 @@ a{color:var(--blue-soft)}img{max-width:100%}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
 nav{position:sticky;top:0;z-index:50;background:var(--navy-1);border-bottom:1px solid var(--line);height:104px}
 .nav-in{max-width:1180px;margin:0 auto;padding:0 22px;height:104px;display:flex;align-items:center;gap:26px}
-.logo-chip{background:#fff;border-radius:14px;padding:11px 14px;display:flex;align-items:center;flex:0 0 auto}
-.logo-chip img{height:80px;width:auto;display:block}
+.logo{display:block;flex:0 0 auto;width:104px;height:80px;overflow:hidden}
+.logo img{height:157px;width:auto;max-width:none;display:block;margin:-38px 0 0 -79px}
+.logo-foot{width:83px;height:64px}
+.logo-foot img{height:125px;margin:-31px 0 0 -63px}
 .nav-links{display:flex;gap:24px;margin-left:auto;align-items:center;flex-wrap:wrap}
 .nav-links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .nav-links a:hover{color:var(--blue-soft)}
@@ -29,7 +31,7 @@ section{padding:72px 0}.band{background:var(--navy-1)}
 h1{font-size:clamp(38px,5.4vw,62px);font-weight:800}h2{font-size:clamp(30px,4vw,44px);font-weight:800}h3{font-size:22px;font-weight:700}
 .azure{color:var(--blue)}.gold{color:var(--gold)}.muted{color:var(--muted)}.lead{font-size:18px;color:var(--muted);max-width:640px}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.nav-links{gap:14px}.logo-chip img{height:56px}nav,.nav-in{height:84px}}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.nav-links{gap:14px}.logo{width:72px;height:56px}.logo img{height:110px;margin:-27px 0 0 -55px}nav,.nav-in{height:84px}}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
 .chip{border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:600;color:var(--muted)}
 .card{background:var(--navy-2);border:1px solid var(--line);border-radius:18px;padding:26px}
@@ -60,7 +62,7 @@ footer{background:var(--navy-1);border-top:1px solid var(--line);padding:48px 0 
 .pop-tag{position:absolute;top:-14px;left:22px;background:var(--gold);color:#01377D;font-weight:800;font-size:11px;letter-spacing:.08em;border-radius:999px;padding:5px 13px}
 </style></head><body>
 <nav><div class="nav-in">
-<a class="logo-chip" href="/" aria-label="ECF Intelligence Platform home"><img src="/logo.svg" alt="Ernest Capital Flow — Intelligence Platform"></a>
+<a class="logo" href="/" aria-label="ECF Intelligence Platform home"><img src="/logo.svg" alt="Ernest Capital Flow — Intelligence Platform"></a>
 <div class="nav-links">
 <a href="/schools/">Schools</a><a href="/#rooms">The Rooms</a><a href="/trade/">Trade</a><a href="/#pricing">Pricing</a>
 <a class="btn btn-gold" href="/schools/#pilot">Book a school pilot</a>
@@ -107,7 +109,7 @@ footer{background:var(--navy-1);border-top:1px solid var(--line);padding:48px 0 
 </div></section>
 
 <footer><div class="wrap"><div class="foot-grid">
-<div><a class="logo-chip" href="/"><img src="/logo.svg" alt="Ernest Capital Flow — Intelligence Platform" style="height:64px"></a>
+<div><a class="logo logo-foot" href="/"><img src="/logo.svg" alt="Ernest Capital Flow — Intelligence Platform"></a>
 <p class="fine" style="max-width:420px;margin-top:18px">Educational content only — not investment advice. Paper money only in Market Labs — no real trading.<br>ECF Intelligence Platform · Based in Delaware.<br><a href="mailto:hello@ecfiplatform.com">hello@ecfiplatform.com</a> · <a href="mailto:info@ecfiplatform.com">info@ecfiplatform.com</a></p></div>
 <div class="foot-links"><a href="/schools/">Schools</a><a href="/learn/">ECF Learn</a><a href="/marketlabs/">ECF Market Labs</a></div>
 <div class="foot-links"><a href="/investor/">ECF Investor</a><a href="/trade/">ECF Trade</a><a href="/#pricing">Pricing</a></div>
