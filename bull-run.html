@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>ECF Market Labs — Bull Run</title>
-<meta name="claude:search" content="ECF Market Labs Bull Run: a push-your-luck paper-trading game for schools and families. Read the day's News to spot hot and cold sectors, spread money across sectors and their industry leaders, then ride the rally tick by tick — Cash Out to bank your gains or Ride Again for more, but each ride raises the chance of a Correction. Solo, Versus (each player plays a full game then standings), and Teams modes. Smart Score rewards diversifying, reading the snapshot, and cashing out in time over greedy all-in rides. Educational simulation, not investment advice.">
+<meta name="claude:search" content="ECF Market Labs Bull Run: a push-your-luck paper-trading game for schools and families. Read the season headlines to spot hot and cold sectors, spread money across sectors and their industry leaders, then ride the simulated rally — Cash Out to bank your gains or Ride Again for more, but each ride raises the chance of a Correction. Solo, Versus (each player plays a full game then standings), and Teams modes. Smart Score rewards diversifying, reading the snapshot, and cashing out in time over greedy all-in rides. Educational simulation, not investment advice.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -281,7 +281,7 @@
 
   <p style="text-align:center;color:#56708c;font-size:11px;margin-top:22px;line-height:1.5">
     <b style="color:#7d96b3">Educational simulation — not investment advice. No real money.</b><br>
-    Sectors are real; company names are illustrative (the live product pulls real industry leaders from the ECFIP snapshot). ECF Intelligence Platform
+    Sectors are real; company names are illustrative (the full product uses industry leaders from the ECFIP end-of-day snapshot). ECF Intelligence Platform
   </p>
 </div>
 
@@ -351,7 +351,7 @@ function buildRound(){
   // assign heat: ~2 hot, 2 warm, 2 cold shuffled
   const kinds=["hot","hot","warm","warm","cold","cold"].sort(()=>Math.random()-.5);
   S.heat={}; SECTORS.forEach((s,i)=>S.heat[i]=kinds[i]);
-  // Today's News drives the heat — students read the headlines, then follow the money
+  // Season headlines drive the heat — students read the headlines, then follow the money
   const heads=[];
   SECTORS.forEach((s,i)=>{
     if(S.heat[i]==="hot") heads.push({t:pick(NEWS[i].bull), nm:s.nm, k:"hot", ico:"🔥"});
@@ -359,7 +359,7 @@ function buildRound(){
   });
   heads.sort(()=>Math.random()-.5);
   $("snapshot").innerHTML =
-    "<div class='newshdr'>📰 <b>Today's News</b> <span>— read it, then follow the money</span></div>"+
+    "<div class='newshdr'>📰 <b>Season Headlines</b> <span>— read it, then follow the money</span></div>"+
     heads.map(h=>`<div class='nrow'><span class='nt'>${h.t}</span><span class='ntag ${h.k}'>${esc(h.nm)} ${h.ico}</span></div>`).join("")+
     "<div class='newstip'>Good news heats a sector up 🔥 (climbs fast, but crashes hardest); bad news cools it ❄️. Spread out and don't overload hot.</div>";
   $("round-title").innerHTML = (MATCH? "<span style='color:var(--good)'>"+esc(S.name)+"</span> · ":"")+"Run "+S.round+" of "+ROUNDS;
